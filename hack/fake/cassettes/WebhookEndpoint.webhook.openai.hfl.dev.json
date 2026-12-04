@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/webhook_endpoints",
+      "body": "{\"event_types\":[],\"name\":\"example-name\",\"url\":\"example-url\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"example-name\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_endpoints/270000013",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"example-name\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_endpoints/270000013",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"example-name\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/webhook_endpoints/270000013",
+      "body": "{\"event_types\":[],\"name\":\"changed-name\",\"url\":\"example-url\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"changed-name\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_endpoints/270000013",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"changed-name\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/webhook_endpoints/270000013",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"hfl-live-drift\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_endpoints/270000013",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"hfl-live-drift\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "POST",
+      "path": "/webhook_endpoints/270000013",
+      "body": "{\"event_types\":[],\"name\":\"changed-name\",\"url\":\"example-url\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"changed-name\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_endpoints/270000013",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"event_types\":[],\"id\":270000013,\"name\":\"changed-name\",\"object\":\"webhook_endpoint\",\"signing_secret_hint\":\"{{redacted}}\",\"updated_at\":1,\"url\":\"example-url\"}"
+    },
+    {
+      "method": "DELETE",
+      "path": "/webhook_endpoints/270000013",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/webhook_endpoints/270000013",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/projects/example-project-id/groups/example-group-id/roles",
+      "body": "{\"role_id\":\"example-role-id\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"assignment_sources\":\"example-assignment-sources\",\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"created_by_user_obj\":\"example-created-by-user-obj\",\"description\":\"example-description\",\"id\":\"example-role-id\",\"metadata\":\"example-metadata\",\"name\":\"example-name\",\"permissions\":[],\"predefined_role\":true,\"resource_type\":\"example-resource-type\",\"updated_at\":\"example-updated-at\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-project-id/groups/example-group-id/roles/example-role-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"assignment_sources\":\"example-assignment-sources\",\"created_at\":\"example-created-at\",\"created_by\":\"example-created-by\",\"created_by_user_obj\":\"example-created-by-user-obj\",\"description\":\"example-description\",\"id\":\"example-role-id\",\"metadata\":\"example-metadata\",\"name\":\"example-name\",\"permissions\":[],\"predefined_role\":true,\"resource_type\":\"example-resource-type\",\"updated_at\":\"example-updated-at\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/projects/example-project-id/groups/example-group-id/roles/example-role-id",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/projects/example-project-id/groups/example-group-id/roles/example-role-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

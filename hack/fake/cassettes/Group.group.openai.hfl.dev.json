@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/organization/groups",
+      "body": "{\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"example-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/groups/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"example-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/groups/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"example-name\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/groups/270000003",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/groups/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/groups/270000003",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/groups/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"hfl-live-drift\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/groups/270000003",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/groups/270000003",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"group_type\":\"group\",\"id\":270000003,\"is_scim_managed\":true,\"name\":\"changed-name\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/groups/270000003",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/groups/270000003",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

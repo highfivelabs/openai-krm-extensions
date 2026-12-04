@@ -1,0 +1,1645 @@
+{
+ "provider": "openai/openai",
+ "resources": {
+  "openai_certificate": {
+   "attributes": {
+    "certificate": {
+     "required": true,
+     "sensitive": true,
+     "type": "string"
+    },
+    "certificate_id": {
+     "computed": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "expires_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "valid_at": {
+     "computed": true
+    }
+   }
+  },
+  "openai_external_key": {
+   "attributes": {
+    "api_project_ids": {
+     "computed": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "external_id": {
+     "required": true,
+     "type": "string"
+    },
+    "external_key_id": {
+     "computed": true
+    },
+    "kms_arn": {
+     "required": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "object": {
+     "computed": true
+    },
+    "purpose": {
+     "computed": true
+    },
+    "role_arn": {
+     "required": true,
+     "type": "string"
+    },
+    "type": {
+     "computed": true
+    },
+    "workspace_id": {
+     "computed": true
+    }
+   }
+  },
+  "openai_group": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "group_id": {
+     "computed": true
+    },
+    "group_type": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_scim_managed": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_group_role": {
+   "attributes": {
+    "group_id": {
+     "required": true,
+     "type": "string"
+    },
+    "role_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_group_user": {
+   "attributes": {
+    "group_id": {
+     "required": true,
+     "type": "string"
+    },
+    "user_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_invite": {
+   "attributes": {
+    "accepted_at": {
+     "computed": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "email": {
+     "required": true,
+     "type": "string"
+    },
+    "expires_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "invite_id": {
+     "computed": true
+    },
+    "projects": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "id": {
+        "required": true,
+        "type": "string"
+       },
+       "role": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "role": {
+     "required": true,
+     "type": "string"
+    },
+    "status": {
+     "computed": true
+    }
+   }
+  },
+  "openai_mcp_tunnel": {
+   "attributes": {
+    "creator": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "organization_ids": {
+     "computed": true
+    },
+    "tenant_ids": {
+     "computed": true
+    },
+    "workspace_ids": {
+     "computed": true
+    }
+   }
+  },
+  "openai_organization_data_retention": {
+   "attributes": {
+    "object": {
+     "computed": true
+    },
+    "singleton_id": {
+     "computed": true
+    },
+    "type": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_organization_health_alert_rule": {
+   "attributes": {
+    "alert_rule_id": {
+     "computed": true
+    },
+    "condition_type": {
+     "required": true,
+     "type": "string"
+    },
+    "consecutive_minutes": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "email_addresses": {
+     "computed": true,
+     "optional": true,
+     "sensitive": true,
+     "type": [
+      "set",
+      "string"
+     ]
+    },
+    "email_enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "email_org_owners": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "email_project_owners": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "filters": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "models": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "observability_tags": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "project_ids": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "service_tiers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "id": {
+     "computed": true
+    },
+    "metric": {
+     "optional": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "organization_id": {
+     "computed": true
+    },
+    "source_tier": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "status_class": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "status_codes": {
+     "optional": true,
+     "type": [
+      "set",
+      "number"
+     ]
+    },
+    "threshold": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "version": {
+     "computed": true
+    },
+    "webhook_enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "window_seconds": {
+     "optional": true,
+     "type": "number"
+    }
+   }
+  },
+  "openai_organization_spend_alert": {
+   "attributes": {
+    "alert_id": {
+     "computed": true
+    },
+    "currency": {
+     "required": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "interval": {
+     "required": true,
+     "type": "string"
+    },
+    "notification_channel_recipients": {
+     "required": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "notification_channel_subject_prefix": {
+     "optional": true,
+     "type": "string"
+    },
+    "notification_channel_type": {
+     "required": true,
+     "type": "string"
+    },
+    "threshold_amount": {
+     "required": true,
+     "type": "number"
+    }
+   }
+  },
+  "openai_organization_spend_limit": {
+   "attributes": {
+    "currency": {
+     "required": true,
+     "type": "string"
+    },
+    "enforcement_status": {
+     "computed": true
+    },
+    "interval": {
+     "required": true,
+     "type": "string"
+    },
+    "notification_channel": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "recipients": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "subject_prefix": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "type": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "object": {
+     "computed": true
+    },
+    "singleton_id": {
+     "computed": true
+    },
+    "threshold_amount": {
+     "required": true,
+     "type": "number"
+    }
+   }
+  },
+  "openai_organization_user": {
+   "attributes": {
+    "added_at": {
+     "computed": true
+    },
+    "api_key_last_used_at": {
+     "computed": true
+    },
+    "created": {
+     "computed": true
+    },
+    "developer_persona": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "email": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "is_default": {
+     "computed": true
+    },
+    "is_scale_tier_authorized_purchaser": {
+     "computed": true
+    },
+    "is_scim_managed": {
+     "computed": true
+    },
+    "is_service_account": {
+     "computed": true
+    },
+    "name": {
+     "computed": true
+    },
+    "role": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "technical_level": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "user_id": {
+     "computed": true
+    }
+   }
+  },
+  "openai_project": {
+   "attributes": {
+    "archived_at": {
+     "computed": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "external_key_id": {
+     "optional": true,
+     "type": "string"
+    },
+    "geography": {
+     "optional": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "project_id": {
+     "computed": true
+    },
+    "status": {
+     "computed": true
+    }
+   }
+  },
+  "openai_project_data_retention": {
+   "attributes": {
+    "object": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "type": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_project_group": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "group_id": {
+     "required": true,
+     "type": "string"
+    },
+    "group_name": {
+     "computed": true
+    },
+    "group_type": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "role": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_project_group_role": {
+   "attributes": {
+    "group_id": {
+     "required": true,
+     "type": "string"
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "role_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_project_health_alert_rule": {
+   "attributes": {
+    "alert_rule_id": {
+     "computed": true
+    },
+    "condition_type": {
+     "required": true,
+     "type": "string"
+    },
+    "consecutive_minutes": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "email_addresses": {
+     "computed": true,
+     "optional": true,
+     "sensitive": true,
+     "type": [
+      "set",
+      "string"
+     ]
+    },
+    "email_enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "email_org_owners": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "email_project_owners": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "filters": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "models": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "observability_tags": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       },
+       "service_tiers": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "set",
+         "string"
+        ]
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "id": {
+     "computed": true
+    },
+    "metric": {
+     "optional": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "organization_id": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "source_tier": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "status_class": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "status_codes": {
+     "optional": true,
+     "type": [
+      "set",
+      "number"
+     ]
+    },
+    "threshold": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "version": {
+     "computed": true
+    },
+    "webhook_enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "window_seconds": {
+     "optional": true,
+     "type": "number"
+    }
+   }
+  },
+  "openai_project_hosted_tool_permissions": {
+   "attributes": {
+    "code_interpreter_enabled": {
+     "required": true,
+     "type": "bool"
+    },
+    "file_search_enabled": {
+     "required": true,
+     "type": "bool"
+    },
+    "image_generation_enabled": {
+     "required": true,
+     "type": "bool"
+    },
+    "mcp_enabled": {
+     "required": true,
+     "type": "bool"
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "web_search_enabled": {
+     "required": true,
+     "type": "bool"
+    }
+   }
+  },
+  "openai_project_model_permissions": {
+   "attributes": {
+    "mode": {
+     "required": true,
+     "type": "string"
+    },
+    "model_ids": {
+     "required": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "object": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_project_rate_limit": {
+   "attributes": {
+    "batch_1_day_max_input_tokens": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "id": {
+     "computed": true
+    },
+    "max_audio_megabytes_per_1_minute": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "max_images_per_1_minute": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "max_requests_per_1_day": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "max_requests_per_1_minute": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "max_tokens_per_1_minute": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "model": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "rate_limit_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_project_role": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "permissions": {
+     "required": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "predefined_role": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "resource_type": {
+     "computed": true
+    },
+    "role_id": {
+     "computed": true
+    },
+    "role_name": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_project_service_account": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "service_account_id": {
+     "computed": true
+    }
+   }
+  },
+  "openai_project_service_tier_settings": {
+   "attributes": {
+    "default": {
+     "required": true,
+     "type": "string"
+    },
+    "enabled_tiers": {
+     "required": true,
+     "type": "dynamic"
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_project_spend_alert": {
+   "attributes": {
+    "alert_id": {
+     "computed": true
+    },
+    "currency": {
+     "required": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "interval": {
+     "required": true,
+     "type": "string"
+    },
+    "notification_channel_recipients": {
+     "required": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "notification_channel_subject_prefix": {
+     "optional": true,
+     "type": "string"
+    },
+    "notification_channel_type": {
+     "required": true,
+     "type": "string"
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "threshold_amount": {
+     "required": true,
+     "type": "number"
+    }
+   }
+  },
+  "openai_project_spend_limit": {
+   "attributes": {
+    "currency": {
+     "required": true,
+     "type": "string"
+    },
+    "enforcement_status": {
+     "computed": true
+    },
+    "interval": {
+     "required": true,
+     "type": "string"
+    },
+    "notification_channel": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "recipients": {
+        "computed": true,
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "subject_prefix": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       },
+       "type": {
+        "computed": true,
+        "optional": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "object": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "threshold_amount": {
+     "required": true,
+     "type": "number"
+    }
+   }
+  },
+  "openai_project_user": {
+   "attributes": {
+    "added_at": {
+     "computed": true
+    },
+    "email": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "name": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "role": {
+     "required": true,
+     "type": "string"
+    },
+    "user_id": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_project_user_role": {
+   "attributes": {
+    "name": {
+     "computed": true
+    },
+    "permissions": {
+     "computed": true
+    },
+    "predefined_role": {
+     "computed": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "resource_type": {
+     "computed": true
+    },
+    "role_id": {
+     "required": true,
+     "type": "string"
+    },
+    "user_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_role": {
+   "attributes": {
+    "id": {
+     "computed": true
+    },
+    "permissions": {
+     "required": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "predefined_role": {
+     "computed": true
+    },
+    "resource_type": {
+     "computed": true
+    },
+    "role_id": {
+     "computed": true
+    },
+    "role_name": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_tenant_workload_identity_federation_rule": {
+   "attributes": {
+    "api_organization_target": {
+     "nested": {
+      "attributes": {
+       "attribute_matchers": {
+        "required": true,
+        "type": "dynamic"
+       },
+       "organization_id": {
+        "required": true,
+        "type": "string"
+       },
+       "permissions": {
+        "computed": true,
+        "nested": {
+         "attributes": {
+          "scopes": {
+           "optional": true,
+           "type": [
+            "list",
+            "string"
+           ]
+          },
+          "type": {
+           "required": true,
+           "type": "string"
+          }
+         },
+         "nesting_mode": "single"
+        },
+        "optional": true
+       },
+       "project_id": {
+        "required": true,
+        "type": "string"
+       },
+       "service_account_id": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "created_at": {
+     "computed": true
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "optional": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workload_identity_federation_rule_id": {
+     "computed": true
+    },
+    "workload_identity_provider_id": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_target": {
+     "nested": {
+      "attributes": {
+       "access_token_lifetime_seconds": {
+        "computed": true,
+        "optional": true,
+        "type": "number"
+       },
+       "audiences": {
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "claims": {
+        "optional": true,
+        "type": "dynamic"
+       },
+       "condition": {
+        "optional": true,
+        "type": "string"
+       },
+       "external_subject": {
+        "optional": true,
+        "type": "string"
+       },
+       "principal_id": {
+        "required": true,
+        "type": "string"
+       },
+       "scopes": {
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "workspace_id": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    }
+   }
+  },
+  "openai_tenant_workload_identity_provider": {
+   "attributes": {
+    "attribute_conditions": {
+     "optional": true,
+     "type": "string"
+    },
+    "attribute_transformations": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "attribute": {
+        "required": true,
+        "type": "string"
+       },
+       "expression": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "audience": {
+     "optional": true,
+     "type": "string"
+    },
+    "can_manage_provider": {
+     "computed": true
+    },
+    "check_jti": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "custom_ca_certificate": {
+     "optional": true,
+     "type": "string"
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "issuer": {
+     "required": true,
+     "type": "string"
+    },
+    "max_assertion_lifetime_seconds": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "owner_id": {
+     "computed": true
+    },
+    "owner_type": {
+     "computed": true
+    },
+    "type": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "verification": {
+     "nested": {
+      "attributes": {
+       "discovery_url": {
+        "optional": true,
+        "type": "string"
+       },
+       "jwks": {
+        "optional": true,
+        "type": "dynamic"
+       },
+       "jwks_uri": {
+        "optional": true,
+        "type": "string"
+       },
+       "type": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "required": true
+    },
+    "workload_identity_provider_id": {
+     "computed": true
+    }
+   }
+  },
+  "openai_user_role": {
+   "attributes": {
+    "role_id": {
+     "required": true,
+     "type": "string"
+    },
+    "user_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_webhook_endpoint": {
+   "attributes": {
+    "created_at": {
+     "computed": true
+    },
+    "event_types": {
+     "required": true,
+     "type": [
+      "set",
+      "string"
+     ]
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "object": {
+     "computed": true
+    },
+    "signing_secret": {
+     "computed": true
+    },
+    "signing_secret_hint": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "url": {
+     "required": true,
+     "sensitive": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_workload_identity_federation_rule": {
+   "attributes": {
+    "attribute_matchers": {
+     "required": true,
+     "type": "dynamic"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "optional": true,
+     "type": "string"
+    },
+    "permissions": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "scopes": {
+        "optional": true,
+        "type": [
+         "list",
+         "string"
+        ]
+       },
+       "type": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "project_id": {
+     "required": true,
+     "type": "string"
+    },
+    "service_account_id": {
+     "required": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workload_identity_federation_rule_id": {
+     "computed": true
+    },
+    "workload_identity_provider_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_workload_identity_provider": {
+   "attributes": {
+    "attribute_transformations": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "attribute": {
+        "required": true,
+        "type": "string"
+       },
+       "expression": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "audience": {
+     "required": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "issuer": {
+     "required": true,
+     "type": "string"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "type": {
+     "computed": true
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "verification": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "discovery_url": {
+        "optional": true,
+        "type": "string"
+       },
+       "jwks": {
+        "optional": true,
+        "type": "dynamic"
+       },
+       "type": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "workload_identity_provider_id": {
+     "computed": true
+    }
+   }
+  },
+  "openai_workspace_workload_identity_federation_rule": {
+   "attributes": {
+    "access_token_lifetime_seconds": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "audiences": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "claims": {
+     "optional": true,
+     "type": "dynamic"
+    },
+    "condition": {
+     "optional": true,
+     "type": "string"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "external_subject": {
+     "optional": true,
+     "type": "string"
+    },
+    "id": {
+     "computed": true
+    },
+    "name": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "owner_id": {
+     "computed": true
+    },
+    "owner_type": {
+     "computed": true
+    },
+    "principal_id": {
+     "required": true,
+     "type": "string"
+    },
+    "scopes": {
+     "optional": true,
+     "type": [
+      "list",
+      "string"
+     ]
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "workload_identity_federation_rule_id": {
+     "computed": true
+    },
+    "workload_identity_provider_id": {
+     "required": true,
+     "type": "string"
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  },
+  "openai_workspace_workload_identity_provider": {
+   "attributes": {
+    "attribute_transformations": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "attribute": {
+        "required": true,
+        "type": "string"
+       },
+       "expression": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "list"
+     },
+     "optional": true
+    },
+    "audience": {
+     "optional": true,
+     "type": "string"
+    },
+    "can_manage_provider": {
+     "computed": true
+    },
+    "check_jti": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "created_at": {
+     "computed": true
+    },
+    "custom_ca_certificate": {
+     "optional": true,
+     "type": "string"
+    },
+    "enabled": {
+     "computed": true,
+     "optional": true,
+     "type": "bool"
+    },
+    "id": {
+     "computed": true
+    },
+    "issuer": {
+     "required": true,
+     "type": "string"
+    },
+    "max_assertion_lifetime_seconds": {
+     "computed": true,
+     "optional": true,
+     "type": "number"
+    },
+    "name": {
+     "required": true,
+     "type": "string"
+    },
+    "owner_id": {
+     "computed": true
+    },
+    "owner_type": {
+     "computed": true
+    },
+    "type": {
+     "computed": true,
+     "optional": true,
+     "type": "string"
+    },
+    "updated_at": {
+     "computed": true
+    },
+    "verification": {
+     "computed": true,
+     "nested": {
+      "attributes": {
+       "jwks": {
+        "optional": true,
+        "type": "dynamic"
+       },
+       "jwks_uri": {
+        "optional": true,
+        "type": "string"
+       },
+       "type": {
+        "required": true,
+        "type": "string"
+       }
+      },
+      "nesting_mode": "single"
+     },
+     "optional": true
+    },
+    "workload_identity_provider_id": {
+     "computed": true
+    },
+    "workspace_id": {
+     "required": true,
+     "type": "string"
+    }
+   }
+  }
+ },
+ "source": "terraform providers schema -json (terraform 1.5.4); facts only (no descriptions: the provider is MPL-2.0)",
+ "terraform": "1.5.4",
+ "version": "1.8.1"
+}

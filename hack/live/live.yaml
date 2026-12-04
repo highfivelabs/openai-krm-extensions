@@ -1,0 +1,15 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Live tests (TestEveryKindLive, krm-rest-runtime's kindtest.Live): these
+# kinds, in this order, against the real API. Kinds not listed are not run
+# live. They skip, naming the secret, until it exists in Secret Manager; then
+#   KRM_LIVE=1 go test -tags live -run TestEveryKindLive -v .
+# How it works and what the {{...}} templates mean: krm-rest-runtime
+# docs/live.md.
+#
+# None yet: no test organization exists (BND-190). The secret will hold an
+# Admin API key of a dedicated test organization.
+secret: krm-live-openai      # JSON: {"adminKey": "sk-admin-..."}
+target: api.openai.com
+kinds: []

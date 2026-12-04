@@ -1,0 +1,92 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "body": "{\"currency\":\"USD\",\"interval\":\"month\",\"threshold_amount\":1}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"USD\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"USD\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"USD\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "body": "{\"currency\":\"changed-currency\",\"interval\":\"month\",\"threshold_amount\":1}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"changed-currency\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"changed-currency\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "body": "{\"currency\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"hfl-live-drift\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"hfl-live-drift\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "body": "{\"currency\":\"changed-currency\",\"interval\":\"month\",\"threshold_amount\":1}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"changed-currency\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"currency\":\"changed-currency\",\"enforcement\":{\"status\":\"example-status\"},\"interval\":\"month\",\"object\":\"project.spend_limit\",\"threshold_amount\":1}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/spend_limit",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

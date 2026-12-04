@@ -1,0 +1,40 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/users/example-user-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/users/example-user-id",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"added_at\":1,\"api_key_last_used_at\":\"example-api-key-last-used-at\",\"created\":1,\"email\":\"example-email\",\"is_default\":true,\"is_scale_tier_authorized_purchaser\":\"example-is-scale-tier-authorized-purchaser\",\"is_scim_managed\":true,\"is_service_account\":true,\"name\":\"example-name\",\"object\":\"example-object\",\"projects\":\"example-projects\",\"user\":{\"id\":\"example-id\",\"object\":\"example-object\"}}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/users/example-user-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"added_at\":1,\"api_key_last_used_at\":\"example-api-key-last-used-at\",\"created\":1,\"email\":\"example-email\",\"is_default\":true,\"is_scale_tier_authorized_purchaser\":\"example-is-scale-tier-authorized-purchaser\",\"is_scim_managed\":true,\"is_service_account\":true,\"name\":\"example-name\",\"object\":\"example-object\",\"projects\":\"example-projects\",\"user\":{\"id\":\"example-id\",\"object\":\"example-object\"}}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/users/example-user-id",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/users/example-user-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

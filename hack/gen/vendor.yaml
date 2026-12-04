@@ -1,0 +1,43 @@
+# Inputs to krm-rest-runtime/gen/krmgen.py. The spec is pinned to the commit in its url;
+# hack/gen/fetch-specs.sh downloads it. overrides: map (Terraform type -> API item path),
+# exclude (Terraform types), excludePaths (API item paths).
+vendor: openai
+title: OpenAI
+groupSuffix: openai.hfl.dev
+connectionKind: Connection
+# The Administration API updates with POST to the item's own path.
+postUpdates: true
+hardBlocks:
+  openai_tenant_workload_identity_provider: &tenant >-
+    Another API and credential: the tenant admin API (a tenant admin key,
+    tenant_base_url), not the organization Administration API this
+    manager's Connection reaches, and not in the pinned spec.
+  openai_tenant_workload_identity_federation_rule: *tenant
+  openai_workspace_workload_identity_provider: &workspace >-
+    Another API and credential: the ChatGPT workspace admin API
+    (api.chatgpt.com, a workspace admin personal access token), not the
+    organization Administration API, and not in the pinned spec.
+  openai_workspace_workload_identity_federation_rule: *workspace
+credentialKeys:
+- adminKey
+baseURLHelp: 'OpenAI API base URL; default https://api.openai.com/v1.'
+terraform:
+  provider: openai/openai
+  prefix: openai
+  gaps: terraform-gaps.json
+specs:
+- file: specs/openai.json
+  url: https://raw.githubusercontent.com/openai/openai-openapi/1a1d437d8e09bf03745c089cb5981d1686a18c9e/openapi.json
+overrides:
+  map:
+    # A member's role: the user joined by invite; Terraform adopts and
+    # updates them, and removing the resource removes them.
+    openai_organization_user: /organization/users/{user_id}
+  # Every project has its rate limits, one per model: Terraform takes one
+  # over and updates it (POST to its own path), finds it in the project's
+  # list, and on destroy only drops it from state: a settings kind.
+  readFrom:
+    /organization/projects/{project_id}/rate_limits/{rate_limit_id}:
+      path: /organization/projects/{project_id}/rate_limits
+      field: id
+      list: data

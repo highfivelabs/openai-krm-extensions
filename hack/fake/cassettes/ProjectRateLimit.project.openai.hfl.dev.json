@@ -1,0 +1,35 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/rate_limits",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/rate_limits",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[]}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/rate_limits/example-rate-limit-id",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"id\":\"example-rate-limit-id\",\"model\":\"example-model\",\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/rate_limits",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"data\":[{\"id\":\"example-rate-limit-id\"}]}\n"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+apiVersion: v1
+kind: Secret
+metadata:
+  name: openai-credentials
+  namespace: team-a
+stringData:
+  adminKey: <admin key>
+---
+apiVersion: core.openai.hfl.dev/v1alpha1
+kind: Connection
+metadata:
+  name: default
+  namespace: team-a
+spec:
+  baseURL: https://api.openai.com/v1
+  secretRef:
+    name: openai-credentials

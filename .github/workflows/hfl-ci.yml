@@ -1,0 +1,43 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Rendered by highfivelabs/krm-ci ci/krm/sync.py from ci/krm/callers/; do
+# not edit here (change krm-ci's ci/krm/repos.toml or the template, then
+# sync). The checks themselves are krm-ci's krm-ci.yml (docs/krm-ci.md).
+# Branch protection requires the `ci` status.
+name: hfl-ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+
+permissions: {}
+
+concurrency:
+  group: hfl-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  krm:
+    uses: highfivelabs/krm-ci/.github/workflows/krm-ci.yml@44e8aba4263b77d5de3e5d976b98cd1e61b43a2d # v1.7.0
+    permissions:
+      contents: read
+      statuses: read
+    with:
+      ci-ref: 44e8aba4263b77d5de3e5d976b98cd1e61b43a2d
+      setup-command: ""
+      lint-setup-command: ""
+      check-command: "python3 -m venv \"${RUNNER_TEMP}/py\" && \"${RUNNER_TEMP}/py/bin/pip\" install -q pyyaml==6.0.3 && export PATH=\"${RUNNER_TEMP}/py/bin:${PATH}\" && RUNTIME=\"${PWD}/../krm-rest-runtime\" hack/ci.sh"
+      duplication-command: ""
+      duplication-mode: "enforce"
+      e2e-command: ""
+      free-disk: false
+      timeout-minutes: 30
+      sibling-repo: "krm-rest-runtime"
+      sibling-ref: "02797f0ddd9607533d75ebdf5bd6a440d576f7cd"
+      licenses-packages: "./..."
+      govulncheck-packages: "./..."
+      test-shards: 1
+      trust-offload-status: true

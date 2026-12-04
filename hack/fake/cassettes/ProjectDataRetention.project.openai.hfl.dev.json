@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/data_retention",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"example-object\",\"type\":\"organization_default\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/data_retention",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"example-object\",\"type\":\"organization_default\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/data_retention",
+      "body": "{\"retention_type\":\"organization_default\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"example-object\",\"type\":\"organization_default\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/data_retention",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"example-object\",\"type\":\"organization_default\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/data_retention",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"example-object\",\"type\":\"organization_default\"}\n"
+    }
+  ]
+}
