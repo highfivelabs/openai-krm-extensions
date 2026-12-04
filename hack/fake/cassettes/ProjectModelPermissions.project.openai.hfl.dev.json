@@ -1,0 +1,92 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "body": "{\"mode\":\"allow_list\",\"model_ids\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"allow_list\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"allow_list\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"allow_list\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "body": "{\"mode\":\"changed-mode\",\"model_ids\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"changed-mode\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"changed-mode\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "body": "{\"mode\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"hfl-live-drift\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"hfl-live-drift\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "body": "{\"mode\":\"changed-mode\",\"model_ids\":[]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"changed-mode\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"mode\":\"changed-mode\",\"model_ids\":[],\"object\":\"example-object\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/model_permissions",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/organization/invites",
+      "body": "{\"email\":\"example-email\",\"role\":\"reader\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"accepted_at\":\"example-accepted-at\",\"created_at\":1,\"email\":\"example-email\",\"expires_at\":\"example-expires-at\",\"id\":270000004,\"object\":\"example-object\",\"role\":\"reader\",\"status\":\"accepted\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/invites/270000004",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"accepted_at\":\"example-accepted-at\",\"created_at\":1,\"email\":\"example-email\",\"expires_at\":\"example-expires-at\",\"id\":270000004,\"object\":\"example-object\",\"role\":\"reader\",\"status\":\"accepted\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/invites/270000004",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/invites/270000004",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

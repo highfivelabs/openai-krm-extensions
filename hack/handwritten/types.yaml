@@ -1,0 +1,55 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# Hand-written descriptors for OpenAI resources the generator can't express.
+# Merged into types.yaml, config/crds, and zz_generated.report.md by
+# hack/handwritten/merge.py.
+kinds:
+# A project is never deleted: the provider archives it (POST
+# /organization/projects/{project_id}/archive), which krmgen's delete
+# matching can't express (it needs a DELETE). An archived project still
+# reads, with archived_at set; it counts as gone, so deleting the object
+# finishes and a re-create makes a new project.
+- kind: Project
+  group: project.openai.hfl.dev
+  version: v1alpha1
+  plural: projects
+  shape: crud
+  create:
+    method: POST
+    path: /organization/projects
+  read:
+    method: GET
+    path: /organization/projects/{project_id}
+    goneIf:
+    - archived_at
+  update:
+    method: POST
+    path: /organization/projects/{project_id}
+  delete:
+    method: POST
+    path: /organization/projects/{project_id}/archive
+  id:
+    param: project_id
+    from: id
+  createOnly:
+  - residency
+  terraform:
+  - openai_project
+  sample:
+    name: example-project
+  required:
+  - name
+  properties:
+    name:
+      type: string
+      description: The friendly name of the project, this name appears in reports.
+    geography:
+      type: string
+    residency:
+      type: object
+      x-kubernetes-preserve-unknown-fields: true
+      description: "Create the project with the specified residency configuration. Your organization must have access to the requested residency configuration in order to use it. See [data residency controls](https://developers.openai.com/api/docs/guides/your-data#data-residency-controls) to review the functionality and limitations of setting this field."
+    external_key_id:
+      type: string
+      description: External key ID to associate with the project.

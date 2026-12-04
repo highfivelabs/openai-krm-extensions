@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/organization/health/alert_rules",
+      "body": "{\"condition\":{\"type\":\"error_rate\"},\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"example-name\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/health/alert_rules/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"example-name\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/health/alert_rules/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"example-name\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/health/alert_rules/270000005",
+      "body": "{\"condition\":{\"type\":\"error_rate\"},\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"changed-name\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/health/alert_rules/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"changed-name\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/health/alert_rules/270000005",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"hfl-live-drift\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/health/alert_rules/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"hfl-live-drift\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/health/alert_rules/270000005",
+      "body": "{\"condition\":{\"type\":\"error_rate\"},\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"changed-name\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/health/alert_rules/270000005",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"condition\":{\"type\":\"error_rate\"},\"created_at\":1,\"id\":270000005,\"name\":\"changed-name\",\"object\":\"health.alert_rule\",\"organization_id\":\"example-organization-id\",\"updated_at\":1,\"version\":1}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/health/alert_rules/270000005",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/health/alert_rules/270000005",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

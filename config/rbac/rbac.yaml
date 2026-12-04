@@ -1,0 +1,212 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+# The manager reads Connections in every namespace it reconciles, and
+# Secrets only by name, in the namespace of the object that names them
+# (get; create and update for writeSecretRef): it never lists or watches
+# Secrets. Narrow the binding per namespace if that is too broad.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: manager
+  namespace: openai-krm-extensions-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: openai-krm-extensions-manager
+rules:
+- apiGroups:
+  - certificate.openai.hfl.dev
+  - external.openai.hfl.dev
+  - group.openai.hfl.dev
+  - invite.openai.hfl.dev
+  - mcp.openai.hfl.dev
+  - organization.openai.hfl.dev
+  - project.openai.hfl.dev
+  - role.openai.hfl.dev
+  - user.openai.hfl.dev
+  - webhook.openai.hfl.dev
+  - workload.openai.hfl.dev
+  resources:
+  - certificates
+  - externalkeys
+  - grouproles
+  - groups
+  - groupusers
+  - invites
+  - mcptunnels
+  - organizationdataretentions
+  - organizationhealthalertrules
+  - organizationspendalerts
+  - organizationspendlimits
+  - organizationusers
+  - projectdataretentions
+  - projectgrouproles
+  - projectgroups
+  - projecthealthalertrules
+  - projecthostedtoolpermissionses
+  - projectmodelpermissionses
+  - projectratelimits
+  - projectroles
+  - projects
+  - projectserviceaccounts
+  - projectservicetiersettingses
+  - projectspendalerts
+  - projectspendlimits
+  - projectuserroles
+  - projectusers
+  - roles
+  - userroles
+  - webhookendpoints
+  - workloadidentityfederationrules
+  - workloadidentityproviders
+  verbs:
+  - get
+  - list
+  - watch
+  - update
+  - patch
+- apiGroups:
+  - certificate.openai.hfl.dev
+  - external.openai.hfl.dev
+  - group.openai.hfl.dev
+  - invite.openai.hfl.dev
+  - mcp.openai.hfl.dev
+  - organization.openai.hfl.dev
+  - project.openai.hfl.dev
+  - role.openai.hfl.dev
+  - user.openai.hfl.dev
+  - webhook.openai.hfl.dev
+  - workload.openai.hfl.dev
+  resources:
+  - certificates/status
+  - externalkeys/status
+  - grouproles/status
+  - groups/status
+  - groupusers/status
+  - invites/status
+  - mcptunnels/status
+  - organizationdataretentions/status
+  - organizationhealthalertrules/status
+  - organizationspendalerts/status
+  - organizationspendlimits/status
+  - organizationusers/status
+  - projectdataretentions/status
+  - projectgrouproles/status
+  - projectgroups/status
+  - projecthealthalertrules/status
+  - projecthostedtoolpermissionses/status
+  - projectmodelpermissionses/status
+  - projectratelimits/status
+  - projectroles/status
+  - projects/status
+  - projectserviceaccounts/status
+  - projectservicetiersettingses/status
+  - projectspendalerts/status
+  - projectspendlimits/status
+  - projectuserroles/status
+  - projectusers/status
+  - roles/status
+  - userroles/status
+  - webhookendpoints/status
+  - workloadidentityfederationrules/status
+  - workloadidentityproviders/status
+  verbs:
+  - get
+  - update
+  - patch
+- apiGroups:
+  - certificate.openai.hfl.dev
+  - external.openai.hfl.dev
+  - group.openai.hfl.dev
+  - invite.openai.hfl.dev
+  - mcp.openai.hfl.dev
+  - organization.openai.hfl.dev
+  - project.openai.hfl.dev
+  - role.openai.hfl.dev
+  - user.openai.hfl.dev
+  - webhook.openai.hfl.dev
+  - workload.openai.hfl.dev
+  resources:
+  - certificates/finalizers
+  - externalkeys/finalizers
+  - grouproles/finalizers
+  - groups/finalizers
+  - groupusers/finalizers
+  - invites/finalizers
+  - mcptunnels/finalizers
+  - organizationdataretentions/finalizers
+  - organizationhealthalertrules/finalizers
+  - organizationspendalerts/finalizers
+  - organizationspendlimits/finalizers
+  - organizationusers/finalizers
+  - projectdataretentions/finalizers
+  - projectgrouproles/finalizers
+  - projectgroups/finalizers
+  - projecthealthalertrules/finalizers
+  - projecthostedtoolpermissionses/finalizers
+  - projectmodelpermissionses/finalizers
+  - projectratelimits/finalizers
+  - projectroles/finalizers
+  - projects/finalizers
+  - projectserviceaccounts/finalizers
+  - projectservicetiersettingses/finalizers
+  - projectspendalerts/finalizers
+  - projectspendlimits/finalizers
+  - projectuserroles/finalizers
+  - projectusers/finalizers
+  - roles/finalizers
+  - userroles/finalizers
+  - webhookendpoints/finalizers
+  - workloadidentityfederationrules/finalizers
+  - workloadidentityproviders/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - core.openai.hfl.dev
+  resources:
+  - connections
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - ''
+  resources:
+  - secrets
+  verbs:
+  - get
+  - create
+  - update
+- apiGroups:
+  - coordination.k8s.io
+  resources:
+  - leases
+  verbs:
+  - get
+  - list
+  - watch
+  - create
+  - update
+  - patch
+  - delete
+- apiGroups:
+  - ''
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: openai-krm-extensions-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: openai-krm-extensions-manager
+subjects:
+- kind: ServiceAccount
+  name: manager
+  namespace: openai-krm-extensions-system
