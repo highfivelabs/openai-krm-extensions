@@ -9,3 +9,4 @@ here=$(cd "$(dirname "$0")" && pwd) root=$(cd "$here/../.." && pwd)
 python3 "${RUNTIME:-$root/../krm-rest-runtime}/gen/krmgen.py" "$here/vendor.yaml" "$root"
 python3 "$root/hack/handwritten/merge.py" "$root"
 python3 "${RUNTIME:-$root/../krm-rest-runtime}/gen/examples.py" "$root"
+python3 "$here/rbac.py" "$root"
