@@ -33,6 +33,10 @@ overrides:
     # A member's role: the user joined by invite; Terraform adopts and
     # updates them, and removing the resource removes them.
     openai_organization_user: /organization/users/{user_id}
+  # A service account's API key is answered once, by its create (the
+  # response's api_key); no read returns it.
+  secretOutputs:
+    /organization/projects/{project_id}/service_accounts/{service_account_id}: [api_key.value]
   # Every project has its rate limits, one per model: Terraform takes one
   # over and updates it (POST to its own path), finds it in the project's
   # list, and on destroy only drops it from state: a settings kind.
