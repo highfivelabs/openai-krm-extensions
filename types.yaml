@@ -634,6 +634,8 @@ kinds:
     created_at: 1
     object: example-object
     role: owner
+  secretOutputs:
+  - api_key.value
   readiness: fake
 - kind: ProjectServiceTierSettings
   group: project.openai.hfl.dev
