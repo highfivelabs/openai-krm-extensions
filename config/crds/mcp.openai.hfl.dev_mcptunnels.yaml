@@ -5,8 +5,8 @@ metadata:
   name: mcptunnels.mcp.openai.hfl.dev
   annotations:
     hfl.dev/terraform: openai_mcp_tunnel
-    hfl.dev/api-path: (none)
-    hfl.dev/readiness: draft
+    hfl.dev/api-path: /tunnels/{tunnel_id}
+    hfl.dev/readiness: fake
 spec:
   group: mcp.openai.hfl.dev
   scope: Namespaced
@@ -37,7 +37,7 @@ spec:
     schema:
       openAPIV3Schema:
         type: object
-        description: "McpTunnel: DRAFT for Terraform's openai_mcp_tunnel, not reconciled (no controller runs for it). Open items: no API in spec: no path has the words mcp, tunnel; fields from Terraform schema; confirm against API: name"
+        description: "McpTunnel: crud resource at /tunnels/{tunnel_id}. Terraform equivalent: openai_mcp_tunnel. Fields keep the API's own names."
         properties:
           apiVersion:
             type: string
@@ -50,6 +50,20 @@ spec:
             properties:
               name:
                 type: string
+              description:
+                type: string
+              organization_ids:
+                type: array
+                items:
+                  type: string
+              workspace_ids:
+                type: array
+                items:
+                  type: string
+              tenant_ids:
+                type: array
+                items:
+                  type: string
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
@@ -89,8 +103,9 @@ spec:
                     fieldPath:
                       type: string
                       description: Default status.id.
-            required:
-            - name
+            x-kubernetes-validations:
+            - rule: has(self.name) || (has(self.fieldRefs) && 'name' in self.fieldRefs) || (has(self.secretRefs) && 'name' in self.secretRefs)
+              message: spec.name is required (or set it from spec.fieldRefs.name or spec.secretRefs.name)
           status:
             type: object
             x-kubernetes-preserve-unknown-fields: true
@@ -104,7 +119,6 @@ spec:
               atProvider:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: "What the API answers. Terraform's computed attributes: creator, organization_ids, tenant_ids, workspace_ids"
               conditions:
                 type: array
                 items:

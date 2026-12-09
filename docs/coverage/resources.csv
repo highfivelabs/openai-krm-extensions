@@ -55,6 +55,7 @@ skills,/skills/{skill_id},crud,,,
 skills,/skills/{skill_id}/versions/{version},crud,,,
 threads,/threads/{thread_id},crud,,,
 threads,/threads/{thread_id}/messages/{message_id},crud,,,
+tunnels,/tunnels/{tunnel_id},crud,openai_mcp_tunnel,,McpTunnel
 vaults,/vaults/{vault_id},crud,,,
 vaults,/vaults/{vault_id}/credentials/{credential_id},crud,,,
 vector_stores,/vector_stores/{vector_store_id},crud,,,

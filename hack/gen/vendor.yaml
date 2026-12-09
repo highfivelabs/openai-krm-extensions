@@ -28,8 +28,11 @@ terraform:
 specs:
 - file: specs/openai.json
   url: https://raw.githubusercontent.com/openai/openai-openapi/1a1d437d8e09bf03745c089cb5981d1686a18c9e/openapi.json
+# Hand-made supplements (sources at the top of each).
+- file: supplement/tunnels.yaml
 overrides:
   map:
+    openai_mcp_tunnel: /tunnels/{tunnel_id}
     # A member's role: the user joined by invite; Terraform adopts and
     # updates them, and removing the resource removes them.
     openai_organization_user: /organization/users/{user_id}

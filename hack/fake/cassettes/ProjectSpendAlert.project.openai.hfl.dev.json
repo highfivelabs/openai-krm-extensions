@@ -8,75 +8,75 @@
       "body": "{\"currency\":\"USD\",\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"threshold_amount\":1}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"currency\":\"USD\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"USD\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "GET",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"currency\":\"USD\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"USD\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "GET",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"currency\":\"USD\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"USD\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "POST",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "body": "{\"currency\":\"changed-currency\",\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"threshold_amount\":1}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"currency\":\"changed-currency\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"changed-currency\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "GET",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"currency\":\"changed-currency\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"changed-currency\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "POST",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "body": "{\"currency\":\"hfl-live-drift\"}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"currency\":\"hfl-live-drift\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"hfl-live-drift\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "GET",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"currency\":\"hfl-live-drift\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"hfl-live-drift\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "POST",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "body": "{\"currency\":\"changed-currency\",\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"threshold_amount\":1}",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"currency\":\"changed-currency\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"changed-currency\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "GET",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"currency\":\"changed-currency\",\"id\":270000010,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
+      "response": "{\"currency\":\"changed-currency\",\"id\":270000011,\"interval\":\"month\",\"notification_channel\":{\"recipients\":[],\"type\":\"example-type\"},\"object\":\"example-object\",\"threshold_amount\":1}\n"
     },
     {
       "method": "DELETE",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/organization/projects/example-project-id/spend_alerts/270000010",
+      "path": "/organization/projects/example-project-id/spend_alerts/270000011",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

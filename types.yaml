@@ -197,6 +197,33 @@ kinds:
     object: example-object
     status: accepted
   readiness: fake
+- kind: McpTunnel
+  group: mcp.openai.hfl.dev
+  version: v1alpha1
+  plural: mcptunnels
+  shape: crud
+  create:
+    method: POST
+    path: /tunnels
+  read:
+    method: GET
+    path: /tunnels/{tunnel_id}
+  update:
+    method: POST
+    path: /tunnels/{tunnel_id}
+  delete:
+    method: DELETE
+    path: /tunnels/{tunnel_id}
+  id:
+    param: tunnel_id
+    from: id
+  terraform:
+  - openai_mcp_tunnel
+  sample:
+    name: example-name
+  serverFields:
+    creator: example-creator
+  readiness: fake
 - kind: OrganizationDataRetention
   group: organization.openai.hfl.dev
   version: v1alpha1
@@ -974,21 +1001,6 @@ kinds:
     object: organization.workload_identity_provider
     updated_at: 1
   readiness: fake
-- kind: McpTunnel
-  group: mcp.openai.hfl.dev
-  version: v1alpha1
-  plural: mcptunnels
-  shape: crud
-  read: {}
-  terraform:
-  - openai_mcp_tunnel
-  sample:
-    name: example-name
-  readiness: draft
-  draft:
-    open:
-    - 'no API in spec: no path has the words mcp, tunnel'
-    - 'fields from Terraform schema; confirm against API: name'
 - kind: Project
   group: project.openai.hfl.dev
   version: v1alpha1
