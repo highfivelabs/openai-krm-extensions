@@ -68,6 +68,7 @@ spec:
                     type: number
                   window_seconds:
                     type: integer
+                    description: "The evaluation window: 300, 900 or 1800."
                   status_class:
                     type: string
                     enum:

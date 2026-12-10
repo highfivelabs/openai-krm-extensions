@@ -53,6 +53,7 @@ spec:
                 description: Fills {project_id} in /organization/projects/{project_id}/spend_limit.
               threshold_amount:
                 type: integer
+                description: In cents, not whole currency units.
               currency:
                 type: string
                 enum:

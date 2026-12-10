@@ -50,6 +50,7 @@ spec:
             properties:
               threshold_amount:
                 type: integer
+                description: In cents, not whole currency units.
               currency:
                 type: string
                 enum:

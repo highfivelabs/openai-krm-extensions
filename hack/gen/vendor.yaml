@@ -48,3 +48,25 @@ overrides:
       path: /organization/projects/{project_id}/rate_limits
       field: id
       list: data
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  OrganizationHealthAlertRule:
+    spec.condition.window_seconds: 'The evaluation window: 300, 900 or 1800.'
+  ProjectHealthAlertRule:
+    spec.condition.window_seconds: 'The evaluation window: 300, 900 or 1800.'
+  OrganizationSpendAlert:
+    spec.threshold_amount: In cents, not whole currency units.
+  OrganizationSpendLimit:
+    spec.threshold_amount: In cents, not whole currency units.
+  ProjectSpendAlert:
+    spec.threshold_amount: In cents, not whole currency units.
+  ProjectSpendLimit:
+    spec.threshold_amount: In cents, not whole currency units.
+  ProjectServiceAccount:
+    spec.expires_in_seconds: Lifetime of the first API key. Omitted or null, it doesn't expire unless an organization or project policy requires expiry.
+  ExternalKey:
+    spec.kms_key_version: An exact key version number. Needed for PSP decryption; refused for EKM.
+    spec.key_version: An exact key version. Needed for PSP decryption; refused for EKM.
+    spec.key_version_ocid: The exact key version, for PSP decryption.

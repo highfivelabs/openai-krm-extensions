@@ -87,6 +87,7 @@ spec:
                 type: string
               kms_key_version:
                 type: string
+                description: An exact key version number. Needed for PSP decryption; refused for EKM.
               tenant_id:
                 type: string
               vault_uri:
@@ -95,6 +96,7 @@ spec:
                 type: string
               key_version:
                 type: string
+                description: An exact key version. Needed for PSP decryption; refused for EKM.
               region:
                 type: string
               vault_ocid:
@@ -103,6 +105,7 @@ spec:
                 type: string
               key_version_ocid:
                 type: string
+                description: The exact key version, for PSP decryption.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
