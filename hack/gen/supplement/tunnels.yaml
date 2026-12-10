@@ -1,0 +1,75 @@
+# Copyright 2026 High Five Labs
+# SPDX-License-Identifier: Apache-2.0
+#
+# The tunnel management calls of the Administration API, which the pinned
+# spec leaves out. Written from OpenAI's own client of them, openai/tunnel-client
+# (Apache-2.0) at 8353b2bfa2c6ee4e48a3ba8a0b6185be7d5d03a0:
+# pkg/controlplane/admin/types.go and tunnel_client.go. Facts only: paths,
+# methods, field names and types.
+openapi: 3.0.0
+info:
+  title: 'OpenAI Administration API: tunnels supplement'
+  version: '1.0'
+paths:
+  /tunnels:
+    post:
+      operationId: createTunnel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TunnelRequest'}
+      responses:
+        '200': &tunnel
+          description: OK
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Tunnel'}
+  /tunnels/{tunnel_id}:
+    parameters:
+    - {name: tunnel_id, in: path, required: true, schema: {type: string}}
+    get:
+      operationId: getTunnel
+      responses:
+        '200': *tunnel
+    post:
+      operationId: updateTunnel
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/TunnelRequest'}
+      responses:
+        '200': *tunnel
+    delete:
+      operationId: deleteTunnel
+      responses:
+        '200':
+          description: OK
+components:
+  schemas:
+    TunnelRequest:
+      type: object
+      required: [name]
+      properties:
+        name: {type: string}
+        description: {type: string}
+        organization_ids:
+          type: array
+          items: {type: string}
+        workspace_ids:
+          type: array
+          items: {type: string}
+        tenant_ids:
+          type: array
+          items: {type: string}
+    Tunnel:
+      type: object
+      properties:
+        id: {type: string}
+        name: {type: string}
+        description: {type: string}
+        creator: {type: string}
+        organization_ids: {type: array, items: {type: string}}
+        workspace_ids: {type: array, items: {type: string}}
+        tenant_ids: {type: array, items: {type: string}}

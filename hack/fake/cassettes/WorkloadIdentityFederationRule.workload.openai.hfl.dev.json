@@ -8,23 +8,23 @@
       "body": "{\"attribute_matchers\":{},\"project_id\":\"example-project-id\",\"service_account_id\":\"example-service-account-id\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"attribute_matchers\":{},\"created_at\":1,\"id\":270000014,\"object\":\"organization.workload_identity_federation_rule\",\"project_id\":\"example-project-id\",\"service_account_id\":\"example-service-account-id\",\"updated_at\":1,\"workload_identity_provider_id\":\"example-workload-identity-provider-id\"}\n"
+      "response": "{\"attribute_matchers\":{},\"created_at\":1,\"id\":270000015,\"object\":\"organization.workload_identity_federation_rule\",\"project_id\":\"example-project-id\",\"service_account_id\":\"example-service-account-id\",\"updated_at\":1,\"workload_identity_provider_id\":\"example-workload-identity-provider-id\"}\n"
     },
     {
       "method": "GET",
-      "path": "/organization/workload_identity_providers/example-workload-identity-provider-id/federation_rules/270000014",
+      "path": "/organization/workload_identity_providers/example-workload-identity-provider-id/federation_rules/270000015",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"attribute_matchers\":{},\"created_at\":1,\"id\":270000014,\"object\":\"organization.workload_identity_federation_rule\",\"project_id\":\"example-project-id\",\"service_account_id\":\"example-service-account-id\",\"updated_at\":1,\"workload_identity_provider_id\":\"example-workload-identity-provider-id\"}\n"
+      "response": "{\"attribute_matchers\":{},\"created_at\":1,\"id\":270000015,\"object\":\"organization.workload_identity_federation_rule\",\"project_id\":\"example-project-id\",\"service_account_id\":\"example-service-account-id\",\"updated_at\":1,\"workload_identity_provider_id\":\"example-workload-identity-provider-id\"}\n"
     },
     {
       "method": "DELETE",
-      "path": "/organization/workload_identity_providers/example-workload-identity-provider-id/federation_rules/270000014",
+      "path": "/organization/workload_identity_providers/example-workload-identity-provider-id/federation_rules/270000015",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/organization/workload_identity_providers/example-workload-identity-provider-id/federation_rules/270000014",
+      "path": "/organization/workload_identity_providers/example-workload-identity-provider-id/federation_rules/270000015",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

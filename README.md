@@ -90,11 +90,10 @@ The kinds and their calls are in `zz_generated.report.md`.
 ## Not covered
 
 <!-- BEGIN generated: not covered (krmgen.py, from vendor.yaml hardBlocks and draftNotes) -->
-5 of the 36 Terraform gap types have no kind: 1 is a draft (generated, never reconciled; each open item in `zz_generated.report.md`), and 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
+4 of the 36 Terraform gap types have no kind: 4 are not built (`hardBlocks` in `hack/gen/vendor.yaml`).
 
 | Terraform | Status | Why |
 | --- | --- | --- |
-| `openai_mcp_tunnel` | draft `McpTunnel` | no API in spec: no path has the words mcp, tunnel; fields from Terraform schema; confirm against API: name |
 | `openai_tenant_workload_identity_federation_rule` | not built | Another API and credential: the tenant admin API (a tenant admin key, tenant_base_url), not the organization Administration API this manager's Connection reaches, and not in the pinned spec. |
 | `openai_tenant_workload_identity_provider` | not built | Another API and credential: the tenant admin API (a tenant admin key, tenant_base_url), not the organization Administration API this manager's Connection reaches, and not in the pinned spec. |
 | `openai_workspace_workload_identity_federation_rule` | not built | Another API and credential: the ChatGPT workspace admin API (api.chatgpt.com, a workspace admin personal access token), not the organization Administration API, and not in the pinned spec. |

@@ -8,23 +8,23 @@
       "body": "{\"permissions\":[],\"role_name\":\"example-role-name\"}",
       "status": 201,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"name\":\"example-name\",\"object\":\"example-object\",\"permissions\":[],\"predefined_role\":true,\"resource_type\":\"example-resource-type\"}\n"
+      "response": "{\"id\":270000009,\"name\":\"example-name\",\"object\":\"example-object\",\"permissions\":[],\"predefined_role\":true,\"resource_type\":\"example-resource-type\"}\n"
     },
     {
       "method": "GET",
-      "path": "/projects/example-project-id/roles/270000008",
+      "path": "/projects/example-project-id/roles/270000009",
       "status": 200,
       "contentType": "application/json",
-      "response": "{\"id\":270000008,\"name\":\"example-name\",\"object\":\"example-object\",\"permissions\":[],\"predefined_role\":true,\"resource_type\":\"example-resource-type\"}\n"
+      "response": "{\"id\":270000009,\"name\":\"example-name\",\"object\":\"example-object\",\"permissions\":[],\"predefined_role\":true,\"resource_type\":\"example-resource-type\"}\n"
     },
     {
       "method": "DELETE",
-      "path": "/projects/example-project-id/roles/270000008",
+      "path": "/projects/example-project-id/roles/270000009",
       "status": 204
     },
     {
       "method": "GET",
-      "path": "/projects/example-project-id/roles/270000008",
+      "path": "/projects/example-project-id/roles/270000009",
       "status": 404,
       "contentType": "text/plain; charset=utf-8",
       "response": "{\"message\":\"Not Found\"}\n"

@@ -7,6 +7,7 @@ resources:
 - group.openai.hfl.dev_groups.yaml
 - group.openai.hfl.dev_groupusers.yaml
 - invite.openai.hfl.dev_invites.yaml
+- mcp.openai.hfl.dev_mcptunnels.yaml
 - organization.openai.hfl.dev_organizationdataretentions.yaml
 - organization.openai.hfl.dev_organizationhealthalertrules.yaml
 - organization.openai.hfl.dev_organizationspendalerts.yaml
