@@ -49,7 +49,6 @@ spec:
             type: object
             properties:
               name:
-                description: A friendly name to identify this config
                 type: string
               type:
                 type: string
@@ -60,13 +59,10 @@ spec:
                 - oci
                 default: aws
               role_arn:
-                description: The Role ARN that OpenAI will assume to call your KMS
                 type: string
               kms_arn:
-                description: The Key Management System ARN for the master key you manage
                 type: string
               external_id:
-                description: The ExternalID that OpenAI will pass in the AssumeRole call for the customer's AWS account. This must be the OpenAI organization ID or an API project ID that belongs to the organization.
                 type: string
               purpose:
                 type: string
@@ -74,55 +70,38 @@ spec:
                 - ekm
                 - psp_decryption
               workload_identity_project_number:
-                description: The numeric GCP project number where you registered OpenAI's workload identity
                 type: string
               workload_identity_pool_id:
-                description: The pool containing the Workload Identity provider that you registered for OpenAI
                 type: string
               workload_identity_provider_id:
-                description: The Workload Identity provider that you registered for OpenAI
                 type: string
               kms_project_id:
-                description: The string GCP project name where your KMS resides
                 type: string
               kms_key_ring_name:
-                description: The Key Management System key ring for the master key you manage
                 type: string
               kms_key_name:
-                description: The name of the Key Management System master key you manage
                 type: string
               kms_key_location:
-                description: The region where your Key Management System master key is located
                 type: string
               audience:
-                description: The aud field in the identity token OpenAI will pass in the call to the customer's GCP STS. This must be the OpenAI organization ID or an API project ID that belongs to the organization.
                 type: string
               kms_key_version:
-                description: An exact CryptoKeyVersion number. Required for PSP decryption; not accepted for EKM.
                 type: string
               tenant_id:
-                description: Your Azure tenant UUID
                 type: string
               vault_uri:
-                description: The URI of the Azure vault containing the master key you manage
                 type: string
               key_name:
-                description: The name of the Azure Key Vault master key that you manage
                 type: string
               key_version:
-                description: An exact Azure Key Vault key version. Required for PSP decryption; not accepted for EKM.
                 type: string
               region:
-                description: The OCI region containing the vault
                 type: string
               vault_ocid:
-                description: The customer OCI Vault OCID
                 type: string
               key_ocid:
-                description: The OCI Vault key OCID
                 type: string
               key_version_ocid:
-                description: The exact OCI key version OCID for PSP decryption.
                 type: string
               connectionRef:
                 type: object

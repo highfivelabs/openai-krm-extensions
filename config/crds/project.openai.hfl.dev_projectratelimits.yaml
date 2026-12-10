@@ -55,22 +55,16 @@ spec:
                 type: string
                 description: Fills {rate_limit_id} in /organization/projects/{project_id}/rate_limits/{rate_limit_id}.
               max_requests_per_1_minute:
-                description: The maximum requests per minute.
                 type: integer
               max_tokens_per_1_minute:
-                description: The maximum tokens per minute.
                 type: integer
               max_images_per_1_minute:
-                description: The maximum images per minute. Only relevant for certain models.
                 type: integer
               max_audio_megabytes_per_1_minute:
-                description: The maximum audio megabytes per minute. Only relevant for certain models.
                 type: integer
               max_requests_per_1_day:
-                description: The maximum requests per day. Only relevant for certain models.
                 type: integer
               batch_1_day_max_input_tokens:
-                description: The maximum batch input tokens per day. Only relevant for certain models.
                 type: integer
               connectionRef:
                 type: object

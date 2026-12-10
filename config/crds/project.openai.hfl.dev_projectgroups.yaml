@@ -52,10 +52,8 @@ spec:
                 type: string
                 description: Fills {project_id} in /organization/projects/{project_id}/groups/{group_id}.
               group_id:
-                description: Identifier of the group to add to the project.
                 type: string
               role:
-                description: Identifier of the project role to grant to the group.
                 type: string
               connectionRef:
                 type: object

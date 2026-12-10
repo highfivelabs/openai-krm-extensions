@@ -49,15 +49,12 @@ spec:
             type: object
             properties:
               threshold_amount:
-                description: The hard spend limit amount, in cents.
                 type: integer
               currency:
-                description: The currency for the threshold amount. Currently, only `USD` is supported.
                 type: string
                 enum:
                 - USD
               interval:
-                description: The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
                 type: string
                 enum:
                 - month
