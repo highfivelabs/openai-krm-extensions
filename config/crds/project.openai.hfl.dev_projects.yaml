@@ -51,20 +51,13 @@ spec:
             properties:
               name:
                 type: string
-                description: The friendly name of the project, this name appears in
-                  reports.
               geography:
                 type: string
               residency:
                 type: object
                 x-kubernetes-preserve-unknown-fields: true
-                description: Create the project with the specified residency configuration.
-                  Your organization must have access to the requested residency configuration
-                  in order to use it. See [data residency controls](https://developers.openai.com/api/docs/guides/your-data#data-residency-controls)
-                  to review the functionality and limitations of setting this field.
               external_key_id:
                 type: string
-                description: External key ID to associate with the project.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same

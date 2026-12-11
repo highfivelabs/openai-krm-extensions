@@ -67,8 +67,8 @@ spec:
                   threshold:
                     type: number
                   window_seconds:
-                    description: Evaluation window in seconds. Must be 300, 900, or 1800 (5, 15, or 30 minutes).
                     type: integer
+                    description: "The evaluation window: 300, 900 or 1800."
                   status_class:
                     type: string
                     enum:

@@ -36,7 +36,7 @@ jobs:
       free-disk: false
       timeout-minutes: 30
       sibling-repo: "krm-rest-runtime"
-      sibling-ref: "3a93b8e299894b861a7c4afd0b1acefce406a728"
+      sibling-ref: "3b1e611249885226c514de629c9ad73b83e658b8"
       licenses-packages: "./..."
       govulncheck-packages: "./..."
       test-shards: 1

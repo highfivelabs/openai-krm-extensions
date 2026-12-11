@@ -53,16 +53,12 @@ spec:
                 description: Fills {user_id} in /organization/users/{user_id}.
               role:
                 x-kubernetes-preserve-unknown-fields: true
-                description: "`owner` or `reader`"
               role_id:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Role ID to assign to the user.
               technical_level:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Technical level metadata.
               developer_persona:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Developer persona metadata.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

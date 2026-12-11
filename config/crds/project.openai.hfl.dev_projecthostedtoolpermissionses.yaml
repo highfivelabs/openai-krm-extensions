@@ -53,19 +53,14 @@ spec:
                 description: Fills {project_id} in /organization/projects/{project_id}/hosted_tool_permissions.
               file_search:
                 x-kubernetes-preserve-unknown-fields: true
-                description: The file search permission update.
               web_search:
                 x-kubernetes-preserve-unknown-fields: true
-                description: The web search permission update.
               image_generation:
                 x-kubernetes-preserve-unknown-fields: true
-                description: The image generation permission update.
               mcp:
                 x-kubernetes-preserve-unknown-fields: true
-                description: The MCP permission update.
               code_interpreter:
                 x-kubernetes-preserve-unknown-fields: true
-                description: The code interpreter permission update.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

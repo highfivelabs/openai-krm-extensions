@@ -48,3 +48,29 @@ overrides:
       path: /organization/projects/{project_id}/rate_limits
       field: id
       list: data
+
+# CRD descriptions in our own words, for behaviour a schema can't say
+# (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
+describe:
+  OrganizationHealthAlertRule:
+    spec.condition.window_seconds: 'The evaluation window: 300, 900 or 1800.'
+  ProjectHealthAlertRule:
+    spec.condition.window_seconds: 'The evaluation window: 300, 900 or 1800.'
+  OrganizationSpendAlert:
+    spec.threshold_amount: In cents, not whole currency units.
+  OrganizationSpendLimit:
+    spec.threshold_amount: In cents, not whole currency units.
+  ProjectSpendAlert:
+    spec.threshold_amount: In cents, not whole currency units.
+  ProjectSpendLimit:
+    spec.threshold_amount: In cents, not whole currency units.
+  ProjectServiceAccount:
+    spec.expires_in_seconds: 'Seconds the first API key lasts. Unset means no expiry, unless an organization or project policy demands one; under a policy with a maximum, set it at or below that. Leave it unset with create_service_account_only: true.'
+  ExternalKey:
+    spec.kms_key_version: 'Pins one key version: PSP decryption needs it, EKM rejects it.'
+    spec.key_version: 'Pins one key version: PSP decryption needs it, EKM rejects it.'
+    spec.key_version_ocid: The exact key version, for PSP decryption.
+    spec.external_id: 'Sent as ExternalID when your AWS role is assumed: your OpenAI organization ID, or the ID of one of its API projects.'
+    spec.audience: 'The aud claim sent to your GCP token service: your OpenAI organization ID, or the ID of one of its API projects.'
+  Invite:
+    spec.projects: Projects joined when the invite is accepted. Leaving it out adds the default project; [] adds none.

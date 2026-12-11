@@ -52,15 +52,13 @@ spec:
                 type: string
                 description: Fills {project_id} in /organization/projects/{project_id}/spend_limit.
               threshold_amount:
-                description: The hard spend limit amount, in cents.
                 type: integer
+                description: In cents, not whole currency units.
               currency:
-                description: The currency for the threshold amount. Currently, only `USD` is supported.
                 type: string
                 enum:
                 - USD
               interval:
-                description: The time interval for evaluating spend against the threshold. Currently, only `month` is supported.
                 type: string
                 enum:
                 - month
