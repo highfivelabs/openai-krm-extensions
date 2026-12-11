@@ -65,8 +65,12 @@ describe:
   ProjectSpendLimit:
     spec.threshold_amount: In cents, not whole currency units.
   ProjectServiceAccount:
-    spec.expires_in_seconds: Lifetime of the first API key. Omitted or null, it doesn't expire unless an organization or project policy requires expiry.
+    spec.expires_in_seconds: 'Seconds the first API key lasts. Unset or null means no expiry, unless an organization or project policy demands one; under a policy with a maximum, set it at or below that. Leave it unset with create_service_account_only: true.'
   ExternalKey:
-    spec.kms_key_version: An exact key version number. Needed for PSP decryption; refused for EKM.
-    spec.key_version: An exact key version. Needed for PSP decryption; refused for EKM.
+    spec.kms_key_version: 'Pins one key version: PSP decryption needs it, EKM rejects it.'
+    spec.key_version: 'Pins one key version: PSP decryption needs it, EKM rejects it.'
     spec.key_version_ocid: The exact key version, for PSP decryption.
+    spec.external_id: 'Sent as ExternalID when your AWS role is assumed: your OpenAI organization ID, or the ID of one of its API projects.'
+    spec.audience: 'The aud claim sent to your GCP token service: your OpenAI organization ID, or the ID of one of its API projects.'
+  Invite:
+    spec.projects: Projects joined when the invite is accepted. Leaving it out adds the default project; [] adds none.

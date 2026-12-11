@@ -64,6 +64,7 @@ spec:
                 type: string
               external_id:
                 type: string
+                description: "Sent as ExternalID when your AWS role is assumed: your OpenAI organization ID, or the ID of one of its API projects."
               purpose:
                 type: string
                 enum:
@@ -85,9 +86,10 @@ spec:
                 type: string
               audience:
                 type: string
+                description: "The aud claim sent to your GCP token service: your OpenAI organization ID, or the ID of one of its API projects."
               kms_key_version:
                 type: string
-                description: An exact key version number. Needed for PSP decryption; refused for EKM.
+                description: "Pins one key version: PSP decryption needs it, EKM rejects it."
               tenant_id:
                 type: string
               vault_uri:
@@ -96,7 +98,7 @@ spec:
                 type: string
               key_version:
                 type: string
-                description: An exact key version. Needed for PSP decryption; refused for EKM.
+                description: "Pins one key version: PSP decryption needs it, EKM rejects it."
               region:
                 type: string
               vault_ocid:

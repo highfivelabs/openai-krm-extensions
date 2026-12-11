@@ -70,6 +70,7 @@ spec:
                   required:
                   - id
                   - role
+                description: Projects joined when the invite is accepted. Leaving it out adds the default project; [] adds none.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.
