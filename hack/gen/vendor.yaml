@@ -65,7 +65,7 @@ describe:
   ProjectSpendLimit:
     spec.threshold_amount: In cents, not whole currency units.
   ProjectServiceAccount:
-    spec.expires_in_seconds: 'Seconds the first API key lasts. Unset or null means no expiry, unless an organization or project policy demands one; under a policy with a maximum, set it at or below that. Leave it unset with create_service_account_only: true.'
+    spec.expires_in_seconds: 'Seconds the first API key lasts. Unset means no expiry, unless an organization or project policy demands one; under a policy with a maximum, set it at or below that. Leave it unset with create_service_account_only: true.'
   ExternalKey:
     spec.kms_key_version: 'Pins one key version: PSP decryption needs it, EKM rejects it.'
     spec.key_version: 'Pins one key version: PSP decryption needs it, EKM rejects it.'
