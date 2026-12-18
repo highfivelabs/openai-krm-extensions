@@ -62,11 +62,16 @@ The essentials, in case you can't read it:
   requests or files.
 - The Spectacle method doesn't apply here. The kinds are generated and held
   in place by this repository's own checks.
-- Every non-trivial PR (about 50+ hand-written lines, or IAM, secrets, auth,
-  CI, migrations, breaking changes) carries a walkthrough record,
-  `walkthroughs/<ISSUE>-<slug>.json`, committed by its author before the PR
-  is marked ready (no model runs in CI; HFL-1239), and gets a walkthrough page
-  when it is marked ready. The record holds no internal URLs. A PR that contradicts a recorded decision is a blocking
+- A PR carries a walkthrough record, `walkthroughs/<ISSUE>-<slug>.json`,
+  committed by its author before the PR is marked ready (no model runs in
+  CI; HFL-1239), when it has an open question for a person (its record has
+  questions, the `preview` label, or a `questions/` file) or changes
+  security (IAM, secrets, auth, a deploy or apply path, or a workflow that
+  gains secrets, a write permission, an environment or a deploy step).
+  Other changes need none, whatever their size (decided by Brandon,
+  2026-12-18, HFL-1404). Routine dependency and toolchain version bumps
+  need none either (decided by Brandon, 2026-12-18, HFL-1414). Such a PR gets a walkthrough page
+  when it is marked ready. The record holds no internal URLs. A PR that changes a UI carries `screens` in its record: before and after screenshots and a recording of any interaction (factory `hack/walkthrough/screens.mjs`, HFL-1401). A PR that contradicts a recorded decision is a blocking
   finding and goes back to draft. Findings become Linear items the same
   day. The page link goes on the Linear issue, never in the PR, and
   neither holds internal URLs. Details: workspace `docs/walkthroughs.md`.
@@ -90,6 +95,14 @@ The essentials, in case you can't read it:
   play the model back as short numbered points, then name the one point you
   are least sure of, as a question with your lean. Do it before work goes to
   a builder.
+- The details serve the first principles (HFL-1376). Detailed decisions
+  must still hold when you step back to the design's primitives, and
+  object-level simplicity is a goal. Establish and agree the first
+  principles before posing detailed questions; a primer names them;
+  each recommendation says which it serves and whether it adds a concept,
+  kind or field (an addition argues against the simpler option); a question
+  born of an earlier detailed decision says so; after a batch of answers,
+  replay the whole object model and check it still reads simply.
 - Act on a request. When a person asks for a fix or an investigation, start
   it and report; don't ask permission. Leave to a person only credentials,
   money, legal, unsettled product or design choices, and merges.
