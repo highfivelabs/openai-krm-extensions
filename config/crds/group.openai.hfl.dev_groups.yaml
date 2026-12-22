@@ -49,6 +49,7 @@ spec:
             type: object
             properties:
               name:
+                description: Human readable name for the group.
                 type: string
               connectionRef:
                 type: object
