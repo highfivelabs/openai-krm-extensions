@@ -49,6 +49,7 @@ spec:
             type: object
             properties:
               retention_type:
+                description: The desired organization data retention type.
                 type: string
                 enum:
                 - zero_data_retention
