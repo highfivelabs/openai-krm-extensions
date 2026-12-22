@@ -43,6 +43,11 @@ The essentials, in case you can't read it:
 - Never use `[skip ci]` on repos with required status checks; use workflow
   path filters (warned by plugin hook `bin/skip-ci-guard` and reported by
   `factory green-drafts`, HFL-1218).
+- Reach Linear with the scripts in the workspace checkout's `bin/` (`linear-issue`,
+  `linear-comment`, `linear-issue-create`; the key is in the Keychain). A
+  system you can't reach, Notion included: queue the update with its
+  `outbox add`, never drop it; a session that can reach it runs
+  `outbox sweep` (HFL-1538).
 - A tab closes when its session has nothing to do. Finished: `coord
   release -complete`. Waiting only on a person: put the question on the
   Linear issue, then `coord handoff -reason blocked_on_human`. Either way,
@@ -104,6 +109,20 @@ The essentials, in case you can't read it:
 - Act on a request. When a person asks for a fix or an investigation, start
   it and report; don't ask permission. Leave to a person only credentials,
   money, legal, unsettled product or design choices, and merges.
+- Work handed to a person is ready to use (HFL-1501). Do what a command line
+  or browser session can do yourself. What is left says what to do, where,
+  why a person and what happens next; a command to copy sits alone in a code
+  block; an approval is one script the person runs. Never read a secret from
+  the clipboard or print it.
+- Upstream work is a person's (HFL-1508). Agents draft it and never send it.
+  Follow each project's policy and never hide AI use. The person reads and
+  can explain every line, writes the summary and is the only author: strip
+  agent co-author lines and session links. Details: workspace
+  `docs/upstream.md`.
+- Say why it matters (HFL-1508). Every issue and PR states why and its impact
+  radius (who or what is affected, seen or hypothetical); a PR body starts
+  with a two-line summary a person can read cold. Our own repositories keep
+  AI co-author lines and agent-written descriptions.
 - Words: never call people "resources"; "ask" is only a verb, so write
   "request" or "question".
 - Repos record decisions, never quotes (HFL-1137). In specs, question files,
