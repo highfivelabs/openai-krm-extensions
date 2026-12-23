@@ -6,6 +6,7 @@ package extensions
 import (
 	"bytes"
 	"context"
+	"errors"
 	"io"
 	"mime"
 	"mime/multipart"
@@ -163,7 +164,7 @@ func (t formParts) RoundTrip(req *http.Request) (*http.Response, error) {
 	defer func() { _ = req.Body.Close() }()
 	for {
 		part, err := r.NextRawPart()
-		if err == io.EOF {
+		if errors.Is(err, io.EOF) {
 			break
 		}
 		if err != nil {
