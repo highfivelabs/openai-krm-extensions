@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/skills/example-skill-id/versions",
+      "multipart": true,
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"description\":\"example-description\",\"files[]\":[{\"content\":\"example\",\"contentType\":\"application/octet-stream\",\"name\":\"SKILL.md\"}],\"id\":\"example-id\",\"name\":\"example-name\",\"object\":\"skill.version\",\"skill_id\":\"example-skill-id\",\"version\":270000024}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/skills/example-skill-id/versions/270000024",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"description\":\"example-description\",\"files[]\":[{\"content\":\"example\",\"contentType\":\"application/octet-stream\",\"name\":\"SKILL.md\"}],\"id\":\"example-id\",\"name\":\"example-name\",\"object\":\"skill.version\",\"skill_id\":\"example-skill-id\",\"version\":270000024}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/skills/example-skill-id/versions/270000024",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/skills/example-skill-id/versions/270000024",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

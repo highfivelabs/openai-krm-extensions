@@ -16,30 +16,46 @@ metadata:
   name: openai-krm-extensions-manager
 rules:
 - apiGroups:
+  - admin.openai.hfl.dev
+  - agent.openai.hfl.dev
   - certificate.openai.hfl.dev
   - external.openai.hfl.dev
+  - file.openai.hfl.dev
   - group.openai.hfl.dev
   - invite.openai.hfl.dev
   - mcp.openai.hfl.dev
   - organization.openai.hfl.dev
   - project.openai.hfl.dev
   - role.openai.hfl.dev
+  - skill.openai.hfl.dev
   - user.openai.hfl.dev
+  - vault.openai.hfl.dev
+  - vector.openai.hfl.dev
   - webhook.openai.hfl.dev
   - workload.openai.hfl.dev
   resources:
+  - adminapikeys
+  - agentautomations
+  - agentenvironmenttemplates
+  - agents
   - certificates
   - externalkeys
+  - externalstorages
+  - files
   - grouproles
   - groups
   - groupusers
   - invites
   - mcptunnels
+  - organizationapikeysettingses
   - organizationdataretentions
   - organizationhealthalertrules
+  - organizations
+  - organizationservicetiersettingses
   - organizationspendalerts
   - organizationspendlimits
   - organizationusers
+  - projectapikeys
   - projectdataretentions
   - projectgrouproles
   - projectgroups
@@ -56,7 +72,13 @@ rules:
   - projectuserroles
   - projectusers
   - roles
+  - skills
+  - skillversions
   - userroles
+  - vaultcredentials
+  - vaults
+  - vectorstorefiles
+  - vectorstores
   - webhookendpoints
   - workloadidentityfederationrules
   - workloadidentityproviders
@@ -67,30 +89,46 @@ rules:
   - update
   - patch
 - apiGroups:
+  - admin.openai.hfl.dev
+  - agent.openai.hfl.dev
   - certificate.openai.hfl.dev
   - external.openai.hfl.dev
+  - file.openai.hfl.dev
   - group.openai.hfl.dev
   - invite.openai.hfl.dev
   - mcp.openai.hfl.dev
   - organization.openai.hfl.dev
   - project.openai.hfl.dev
   - role.openai.hfl.dev
+  - skill.openai.hfl.dev
   - user.openai.hfl.dev
+  - vault.openai.hfl.dev
+  - vector.openai.hfl.dev
   - webhook.openai.hfl.dev
   - workload.openai.hfl.dev
   resources:
+  - adminapikeys/status
+  - agentautomations/status
+  - agentenvironmenttemplates/status
+  - agents/status
   - certificates/status
   - externalkeys/status
+  - externalstorages/status
+  - files/status
   - grouproles/status
   - groups/status
   - groupusers/status
   - invites/status
   - mcptunnels/status
+  - organizationapikeysettingses/status
   - organizationdataretentions/status
   - organizationhealthalertrules/status
+  - organizations/status
+  - organizationservicetiersettingses/status
   - organizationspendalerts/status
   - organizationspendlimits/status
   - organizationusers/status
+  - projectapikeys/status
   - projectdataretentions/status
   - projectgrouproles/status
   - projectgroups/status
@@ -107,7 +145,13 @@ rules:
   - projectuserroles/status
   - projectusers/status
   - roles/status
+  - skills/status
+  - skillversions/status
   - userroles/status
+  - vaultcredentials/status
+  - vaults/status
+  - vectorstorefiles/status
+  - vectorstores/status
   - webhookendpoints/status
   - workloadidentityfederationrules/status
   - workloadidentityproviders/status
@@ -116,30 +160,46 @@ rules:
   - update
   - patch
 - apiGroups:
+  - admin.openai.hfl.dev
+  - agent.openai.hfl.dev
   - certificate.openai.hfl.dev
   - external.openai.hfl.dev
+  - file.openai.hfl.dev
   - group.openai.hfl.dev
   - invite.openai.hfl.dev
   - mcp.openai.hfl.dev
   - organization.openai.hfl.dev
   - project.openai.hfl.dev
   - role.openai.hfl.dev
+  - skill.openai.hfl.dev
   - user.openai.hfl.dev
+  - vault.openai.hfl.dev
+  - vector.openai.hfl.dev
   - webhook.openai.hfl.dev
   - workload.openai.hfl.dev
   resources:
+  - adminapikeys/finalizers
+  - agentautomations/finalizers
+  - agentenvironmenttemplates/finalizers
+  - agents/finalizers
   - certificates/finalizers
   - externalkeys/finalizers
+  - externalstorages/finalizers
+  - files/finalizers
   - grouproles/finalizers
   - groups/finalizers
   - groupusers/finalizers
   - invites/finalizers
   - mcptunnels/finalizers
+  - organizationapikeysettingses/finalizers
   - organizationdataretentions/finalizers
   - organizationhealthalertrules/finalizers
+  - organizations/finalizers
+  - organizationservicetiersettingses/finalizers
   - organizationspendalerts/finalizers
   - organizationspendlimits/finalizers
   - organizationusers/finalizers
+  - projectapikeys/finalizers
   - projectdataretentions/finalizers
   - projectgrouproles/finalizers
   - projectgroups/finalizers
@@ -156,7 +216,13 @@ rules:
   - projectuserroles/finalizers
   - projectusers/finalizers
   - roles/finalizers
+  - skills/finalizers
+  - skillversions/finalizers
   - userroles/finalizers
+  - vaultcredentials/finalizers
+  - vaults/finalizers
+  - vectorstorefiles/finalizers
+  - vectorstores/finalizers
   - webhookendpoints/finalizers
   - workloadidentityfederationrules/finalizers
   - workloadidentityproviders/finalizers

@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/organization/admin_api_keys",
+      "body": "{\"name\":\"automation\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1711471533,\"expires_at\":1714063533,\"id\":270000017,\"last_used_at\":1711471534,\"name\":\"automation\",\"object\":\"organization.admin_api_key\",\"owner\":{},\"redacted_value\":\"sk-admin...def\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/admin_api_keys/270000017",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1711471533,\"expires_at\":1714063533,\"id\":270000017,\"last_used_at\":1711471534,\"name\":\"automation\",\"object\":\"organization.admin_api_key\",\"owner\":{},\"redacted_value\":\"sk-admin...def\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/admin_api_keys/270000017",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/admin_api_keys/270000017",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

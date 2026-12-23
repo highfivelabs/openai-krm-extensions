@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/api_key_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organization.api_key_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/api_key_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organization.api_key_settings\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/api_key_settings",
+      "body": "{\"creation\":{\"user_owned_project_keys\":{\"allowed\":false}}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"creation\":{\"user_owned_project_keys\":{\"allowed\":false}},\"object\":\"organization.api_key_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/api_key_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"creation\":{\"user_owned_project_keys\":{\"allowed\":false}},\"object\":\"organization.api_key_settings\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/api_key_settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"creation\":{\"user_owned_project_keys\":{\"allowed\":false}},\"object\":\"organization.api_key_settings\"}\n"
+    }
+  ]
+}

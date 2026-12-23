@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/vector_stores",
+      "body": "{\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"example-name\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vector_stores/270000027",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"example-name\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vector_stores/270000027",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"example-name\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/vector_stores/270000027",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"changed-name\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vector_stores/270000027",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"changed-name\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/vector_stores/270000027",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"hfl-live-drift\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vector_stores/270000027",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"hfl-live-drift\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/vector_stores/270000027",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"changed-name\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vector_stores/270000027",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"expires_at\":1,\"file_counts\":{\"cancelled\":1,\"completed\":1,\"failed\":1,\"in_progress\":1,\"total\":1},\"id\":270000027,\"last_active_at\":1,\"name\":\"changed-name\",\"object\":\"vector_store\",\"status\":\"completed\",\"usage_bytes\":1}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/vector_stores/270000027",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/vector_stores/270000027",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 package extensions
 
 import (
+	"maps"
 	"testing"
 
 	"github.com/highfivelabs/krm-rest-runtime/kindtest"
@@ -13,5 +14,10 @@ import (
 // drift repair, delete. It proves the descriptors and the controller agree;
 // it does not prove OpenAI's API behaves as the descriptors say.
 func TestEveryKindOnFake(t *testing.T) {
-	kindtest.EveryKind(t, Types, Vendor, nil)
+	hooks := maps.Clone(Hooks)
+	// The fake reads a file list under the field's own name, not files[]:
+	// TestSkillFiles checks what these two send.
+	delete(hooks, "Skill")
+	delete(hooks, "SkillVersion")
+	kindtest.EveryKind(t, Types, Vendor, hooks)
 }

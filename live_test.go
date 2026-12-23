@@ -16,7 +16,7 @@ import (
 // saying why, unless KRM_LIVE=1 and credentials are found.
 // Results go to hack/live/records.json, which sets each kind's readiness.
 func TestEveryKindLive(t *testing.T) {
-	kindtest.Live(t, Types, Vendor, nil, liveYAML)
+	kindtest.Live(t, Types, Vendor, Hooks, liveYAML)
 }
 
 // Deletes every live-test leftover (KRM_LIVE=1 KRM_LIVE_SWEEP=1).

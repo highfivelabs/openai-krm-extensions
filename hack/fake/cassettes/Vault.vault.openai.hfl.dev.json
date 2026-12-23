@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/vaults",
+      "body": "{\"name\":\"example-name\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"example-name\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vaults/270000025",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"example-name\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vaults/270000025",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"example-name\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/vaults/270000025",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"changed-name\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vaults/270000025",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"changed-name\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/vaults/270000025",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"hfl-live-drift\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vaults/270000025",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"hfl-live-drift\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/vaults/270000025",
+      "body": "{\"name\":\"changed-name\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"changed-name\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/vaults/270000025",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000025,\"name\":\"changed-name\",\"object\":\"vault\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/vaults/270000025",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/vaults/270000025",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

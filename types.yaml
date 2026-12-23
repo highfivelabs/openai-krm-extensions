@@ -1001,6 +1001,597 @@ kinds:
     object: organization.workload_identity_provider
     updated_at: 1
   readiness: fake
+- kind: AdminApiKey
+  group: admin.openai.hfl.dev
+  version: v1alpha1
+  plural: adminapikeys
+  shape: crud
+  create:
+    method: POST
+    path: /organization/admin_api_keys
+  read:
+    method: GET
+    path: /organization/admin_api_keys/{key_id}
+  delete:
+    method: DELETE
+    path: /organization/admin_api_keys/{key_id}
+  id:
+    param: key_id
+    from: id
+  writeOnly:
+  - expires_in_seconds
+  protect: Deleting the key stops everything that uses it, for good.
+  terraform: []
+  sample:
+    name: automation
+    writeSecretRef:
+      name: openai-admin-key
+  serverFields:
+    created_at: 1711471533
+    expires_at: 1714063533
+    last_used_at: 1711471534
+    object: organization.admin_api_key
+    owner: {}
+    redacted_value: sk-admin...def
+  secretOutputs:
+  - value
+  readiness: fake
+- kind: Agent
+  group: agent.openai.hfl.dev
+  version: v1alpha1
+  plural: agents
+  shape: crud
+  create:
+    method: POST
+    path: /agents
+  read:
+    method: GET
+    path: /agents/{agent_id}
+  update:
+    method: POST
+    path: /agents/{agent_id}
+  delete:
+    method: DELETE
+    path: /agents/{agent_id}
+  id:
+    param: agent_id
+    from: id
+  terraform: []
+  sample:
+    model: example-model
+    name: triage
+    instructions: Sort new issues.
+  serverFields:
+    compaction:
+      async: true
+    created_at: 1
+    object: agent
+    updated_at: 1
+  readiness: fake
+- kind: AgentAutomation
+  group: agent.openai.hfl.dev
+  version: v1alpha1
+  plural: agentautomations
+  shape: crud
+  create:
+    method: POST
+    path: /agents/automations
+  read:
+    method: GET
+    path: /agents/automations/{automation_id}
+  update:
+    method: POST
+    path: /agents/automations/{automation_id}
+  delete:
+    method: DELETE
+    path: /agents/automations/{automation_id}
+  id:
+    param: automation_id
+    from: id
+  writeOnly:
+  - target.environment.env
+  - target.environment.network.blocked_domains
+  - target.environment.setup_commands
+  createOnly:
+  - type
+  terraform: []
+  sample:
+    name: nightly
+    target:
+      type: new_session
+      agent_id: example-agent-id
+    type: periodic
+    expression: 0 2 * * *
+    timezone: UTC
+  serverFields:
+    created_at: 1
+    created_by:
+      type: developer
+    object: agent.automation
+    pause_reason: target_session_failed
+    status: active
+  readiness: fake
+- kind: AgentEnvironmentTemplate
+  group: agent.openai.hfl.dev
+  version: v1alpha1
+  plural: agentenvironmenttemplates
+  shape: crud
+  create:
+    method: POST
+    path: /agents/environments/templates
+  read:
+    method: GET
+    path: /agents/environments/templates/{environment_template_id}
+  update:
+    method: POST
+    path: /agents/environments/templates/{environment_template_id}
+  delete:
+    method: DELETE
+    path: /agents/environments/templates/{environment_template_id}
+  id:
+    param: environment_template_id
+    from: id
+  writeOnly:
+  - env
+  - network.blocked_domains
+  - setup_commands
+  terraform: []
+  sample:
+    name: python
+    packages:
+      python:
+      - numpy
+  serverFields:
+    created_at: 1
+    object: agent.environment.template
+    updated_at: 1
+  readiness: fake
+- kind: ExternalStorage
+  group: external.openai.hfl.dev
+  version: v1alpha1
+  plural: externalstorages
+  shape: crud
+  create:
+    method: POST
+    path: /organization/external_storage
+  read:
+    method: GET
+    path: /organization/external_storage/{external_storage_id}
+  delete:
+    method: DELETE
+    path: /organization/external_storage/{external_storage_id}
+  id:
+    param: external_storage_id
+    from: id
+  writeOnly:
+  - provider.geography
+  protect: Deleting it disconnects the bucket, and the last one returns the project
+    to the organization's retention.
+  settle:
+    field: status
+    ready:
+    - validated
+    - degraded
+    failed:
+    - unhealthy
+  terraform: []
+  sample:
+    project_id: proj_123
+    provider:
+      type: aws
+      bucket: example-bucket
+      role_arn: arn:aws:iam::123456789012:role/example
+  serverFields:
+    created_at: 1
+    geography: example-geography
+    object: organization.external_storage
+    status: pending
+  secretOutputs:
+  - provider.signing_secret
+  readiness: fake
+- kind: File
+  group: file.openai.hfl.dev
+  version: v1alpha1
+  plural: files
+  shape: crud
+  create:
+    method: POST
+    path: /files
+  read:
+    method: GET
+    path: /files/{file_id}
+  delete:
+    method: DELETE
+    path: /files/{file_id}
+  id:
+    param: file_id
+    from: id
+  writeOnly:
+  - expires_after
+  - file
+  multipart:
+    files:
+    - file
+  terraform: []
+  sample:
+    file:
+      name: notes.txt
+      content: example
+    purpose: user_data
+  serverFields:
+    bytes: 1
+    created_at: 1
+    expires_at: 1
+    filename: example-filename
+    object: file
+    status: uploaded
+    status_details: example-status-details
+  readiness: fake
+- kind: Organization
+  group: organization.openai.hfl.dev
+  version: v1alpha1
+  plural: organizations
+  shape: settings
+  read:
+    method: GET
+    path: /organization
+  update:
+    method: POST
+    path: /organization
+  terraform: []
+  sample:
+    title: example-title
+  serverFields:
+    created_at: 1
+    name: example-name
+    object: organization
+    personal: true
+  readiness: fake
+- kind: OrganizationApiKeySettings
+  group: organization.openai.hfl.dev
+  version: v1alpha1
+  plural: organizationapikeysettingses
+  shape: settings
+  read:
+    method: GET
+    path: /organization/api_key_settings
+  update:
+    method: POST
+    path: /organization/api_key_settings
+  terraform: []
+  sample:
+    creation:
+      user_owned_project_keys:
+        allowed: false
+  serverFields:
+    object: organization.api_key_settings
+  readiness: fake
+- kind: OrganizationServiceTierSettings
+  group: organization.openai.hfl.dev
+  version: v1alpha1
+  plural: organizationservicetiersettingses
+  shape: settings
+  read:
+    method: GET
+    path: /organization/service_tier_settings
+  update:
+    method: POST
+    path: /organization/service_tier_settings
+  terraform: []
+  sample:
+    enabled_tiers:
+    - flex
+  serverFields:
+    object: organization.service_tier_settings
+  readiness: fake
+- kind: ProjectApiKey
+  group: project.openai.hfl.dev
+  version: v1alpha1
+  plural: projectapikeys
+  shape: upsert
+  read:
+    method: GET
+    path: /organization/projects/{project_id}/api_keys/{api_key_id}
+  update:
+    method: POST
+    path: /organization/projects/{project_id}/api_keys/{api_key_id}
+  delete:
+    method: DELETE
+    path: /organization/projects/{project_id}/api_keys/{api_key_id}
+  params:
+  - name: project_id
+    field: projectID
+  - name: api_key_id
+    field: apiKeyID
+  writeOnly:
+  - scopes
+  protect: Deleting the key stops everything that uses it, for good.
+  terraform: []
+  sample:
+    projectID: example-project-id
+    apiKeyID: example-api-key-id
+    spend_limit:
+      threshold_amount: 10000
+      currency: USD
+      interval: month
+  serverFields:
+    created_at: 1
+    deleted_at: 1
+    expires_at: 1
+    last_used_at: 1
+    name: example-name
+    object: organization.project.api_key
+    owner: {}
+    owner_project_access: active
+    redacted_value: example-redacted-value
+    status: active
+  readiness: fake
+- kind: Skill
+  group: skill.openai.hfl.dev
+  version: v1alpha1
+  plural: skills
+  shape: crud
+  create:
+    method: POST
+    path: /skills
+  read:
+    method: GET
+    path: /skills/{skill_id}
+  update:
+    method: POST
+    path: /skills/{skill_id}
+  delete:
+    method: DELETE
+    path: /skills/{skill_id}
+  id:
+    param: skill_id
+    from: id
+  writeOnly:
+  - files
+  protect: Deleting the skill also deletes all its versions.
+  createOnly:
+  - files
+  multipart:
+    files:
+    - files
+    calls:
+    - create
+  terraform: []
+  sample:
+    files:
+    - name: SKILL.md
+      content: example
+  serverFields:
+    created_at: 1
+    description: example-description
+    latest_version: example-latest-version
+    name: example-name
+    object: skill
+  readiness: fake
+- kind: SkillVersion
+  group: skill.openai.hfl.dev
+  version: v1alpha1
+  plural: skillversions
+  shape: crud
+  create:
+    method: POST
+    path: /skills/{skill_id}/versions
+  read:
+    method: GET
+    path: /skills/{skill_id}/versions/{version}
+  delete:
+    method: DELETE
+    path: /skills/{skill_id}/versions/{version}
+  params:
+  - name: skill_id
+    field: skillID
+  id:
+    param: version
+    from: version
+  writeOnly:
+  - default
+  - files
+  multipart:
+    files:
+    - files
+    calls:
+    - create
+  terraform: []
+  sample:
+    skillID: example-skill-id
+    files:
+    - name: SKILL.md
+      content: example
+  serverFields:
+    created_at: 1
+    description: example-description
+    id: example-id
+    name: example-name
+    object: skill.version
+    skill_id: example-skill-id
+  readiness: fake
+- kind: Vault
+  group: vault.openai.hfl.dev
+  version: v1alpha1
+  plural: vaults
+  shape: crud
+  create:
+    method: POST
+    path: /vaults
+  read:
+    method: GET
+    path: /vaults/{vault_id}
+  update:
+    method: POST
+    path: /vaults/{vault_id}
+  delete:
+    method: DELETE
+    path: /vaults/{vault_id}
+  id:
+    param: vault_id
+    from: id
+  protect: Deleting the vault also deletes its credentials.
+  terraform: []
+  sample:
+    name: example-name
+  serverFields:
+    created_at: 1
+    object: vault
+  readiness: fake
+- kind: VaultCredential
+  group: vault.openai.hfl.dev
+  version: v1alpha1
+  plural: vaultcredentials
+  shape: crud
+  create:
+    method: POST
+    path: /vaults/{vault_id}/credentials
+  read:
+    method: GET
+    path: /vaults/{vault_id}/credentials/{credential_id}
+  update:
+    method: POST
+    path: /vaults/{vault_id}/credentials/{credential_id}
+  delete:
+    method: DELETE
+    path: /vaults/{vault_id}/credentials/{credential_id}
+  params:
+  - name: vault_id
+    field: vaultID
+  id:
+    param: credential_id
+    from: id
+  writeOnly:
+  - auth.access_token
+  - auth.expires_at
+  - auth.refresh.refresh_token
+  - auth.refresh.token_endpoint_auth.client_secret
+  - auth.secret_value
+  - auth.token
+  createOnly:
+  - auth.mcp_server_url
+  - auth.networking
+  - auth.refresh.client_id
+  - auth.refresh.resource
+  - auth.refresh.token_endpoint
+  - auth.secret_name
+  - name
+  terraform: []
+  sample:
+    vaultID: example-vault-id
+    auth:
+      type: static_bearer
+      mcp_server_url: https://mcp.example.com
+      token: example-token
+    name: example
+  serverFields:
+    created_at: 1
+    object: vault.credential
+    updated_at: 1
+    vault_id: example-vault-id
+  readiness: fake
+- kind: VectorStore
+  group: vector.openai.hfl.dev
+  version: v1alpha1
+  plural: vectorstores
+  shape: crud
+  create:
+    method: POST
+    path: /vector_stores
+  read:
+    method: GET
+    path: /vector_stores/{vector_store_id}
+  update:
+    method: POST
+    path: /vector_stores/{vector_store_id}
+  delete:
+    method: DELETE
+    path: /vector_stores/{vector_store_id}
+  id:
+    param: vector_store_id
+    from: id
+  writeOnly:
+  - chunking_strategy
+  - description
+  - file_ids
+  protect: Deleting the store also deletes its index, and a new one has another ID.
+  createOnly:
+  - chunking_strategy
+  - description
+  - file_ids
+  settle:
+    field: status
+    ready:
+    - completed
+    failed:
+    - expired
+  terraform: []
+  sample:
+    name: example-name
+  serverFields:
+    created_at: 1
+    expires_at: 1
+    file_counts:
+      in_progress: 1
+      completed: 1
+      failed: 1
+      cancelled: 1
+      total: 1
+    last_active_at: 1
+    object: vector_store
+    status: expired
+    usage_bytes: 1
+  readiness: fake
+- kind: VectorStoreFile
+  group: vector.openai.hfl.dev
+  version: v1alpha1
+  plural: vectorstorefiles
+  shape: crud
+  create:
+    method: POST
+    path: /vector_stores/{vector_store_id}/files
+  read:
+    method: GET
+    path: /vector_stores/{vector_store_id}/files/{file_id}
+  update:
+    method: POST
+    path: /vector_stores/{vector_store_id}/files/{file_id}
+  delete:
+    method: DELETE
+    path: /vector_stores/{vector_store_id}/files/{file_id}
+  params:
+  - name: vector_store_id
+    field: vectorStoreID
+  id:
+    param: file_id
+    from: id
+  writeOnly:
+  - chunking_strategy
+  - file_id
+  createOnly:
+  - chunking_strategy
+  - file_id
+  settle:
+    field: status
+    ready:
+    - completed
+    failed:
+    - failed
+    - cancelled
+  terraform: []
+  sample:
+    vectorStoreID: example-vector-store-id
+    file_id: example-file-id
+  serverFields:
+    created_at: 1
+    last_error:
+      code: server_error
+      message: example-message
+    object: vector_store.file
+    status: in_progress
+    usage_bytes: 1
+    vector_store_id: example-vector-store-id
+  readiness: fake
 - kind: Project
   group: project.openai.hfl.dev
   version: v1alpha1

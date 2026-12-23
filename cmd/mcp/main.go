@@ -14,5 +14,5 @@ import (
 )
 
 func main() {
-	mcpserver.Main(mcpserver.Options{Vendor: extensions.Vendor, Types: extensions.Types, Hooks: nil})
+	mcpserver.Main(mcpserver.Options{Vendor: extensions.Vendor, Types: extensions.Types, Hooks: extensions.Hooks})
 }

@@ -13,5 +13,5 @@ import (
 // without a write (docs/relocation.md in krm-rest-runtime): fenced,
 // released, adopted observed, then managed.
 func TestRelocation(t *testing.T) {
-	kindtest.Relocation(t, Types, Vendor, nil, nil)
+	kindtest.Relocation(t, Types, Vendor, Hooks, nil)
 }

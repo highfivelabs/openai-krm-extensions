@@ -1,0 +1,33 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/organization/external_storage",
+      "body": "{\"project_id\":\"proj_123\",\"provider\":{\"bucket\":\"example-bucket\",\"role_arn\":\"arn:aws:iam::123456789012:role/example\",\"type\":\"aws\"}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"geography\":\"example-geography\",\"id\":270000021,\"object\":\"organization.external_storage\",\"project_id\":\"proj_123\",\"provider\":{\"bucket\":\"example-bucket\",\"role_arn\":\"arn:aws:iam::123456789012:role/example\",\"type\":\"aws\"},\"status\":\"validated\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/external_storage/270000021",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"geography\":\"example-geography\",\"id\":270000021,\"object\":\"organization.external_storage\",\"project_id\":\"proj_123\",\"provider\":{\"bucket\":\"example-bucket\",\"role_arn\":\"arn:aws:iam::123456789012:role/example\",\"type\":\"aws\"},\"status\":\"validated\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/external_storage/270000021",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/external_storage/270000021",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

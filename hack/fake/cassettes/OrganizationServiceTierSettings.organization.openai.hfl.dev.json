@@ -1,0 +1,43 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/service_tier_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organization.service_tier_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/service_tier_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"object\":\"organization.service_tier_settings\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/service_tier_settings",
+      "body": "{\"enabled_tiers\":[\"flex\"]}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"enabled_tiers\":[\"flex\"],\"object\":\"organization.service_tier_settings\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/service_tier_settings",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"enabled_tiers\":[\"flex\"],\"object\":\"organization.service_tier_settings\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/service_tier_settings",
+      "body": "{}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"enabled_tiers\":[\"flex\"],\"object\":\"organization.service_tier_settings\"}\n"
+    }
+  ]
+}

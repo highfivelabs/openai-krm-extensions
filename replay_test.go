@@ -14,5 +14,5 @@ import (
 // no network, no credentials, no build tag. A kind skips until a live run
 // has recorded it. How it works: krm-rest-runtime docs/live.md "Replay".
 func TestEveryKindReplay(t *testing.T) {
-	kindtest.Replay(t, Types, Vendor, nil, liveYAML)
+	kindtest.Replay(t, Types, Vendor, Hooks, liveYAML)
 }

@@ -11,5 +11,5 @@ import (
 )
 
 func main() {
-	manager.Main(manager.Options{Vendor: extensions.Vendor, Types: extensions.Types, Hooks: nil})
+	manager.Main(manager.Options{Vendor: extensions.Vendor, Types: extensions.Types, Hooks: extensions.Hooks})
 }
