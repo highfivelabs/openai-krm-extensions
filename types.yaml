@@ -1020,6 +1020,7 @@ kinds:
     from: id
   writeOnly:
   - expires_in_seconds
+  protect: Deleting the key stops everything that uses it, for good.
   terraform: []
   sample:
     name: automation
@@ -1061,6 +1062,8 @@ kinds:
     name: triage
     instructions: Sort new issues.
   serverFields:
+    compaction:
+      async: true
     created_at: 1
     object: agent
     updated_at: 1
@@ -1345,6 +1348,7 @@ kinds:
     from: id
   writeOnly:
   - files
+  protect: Deleting the skill also deletes all its versions.
   createOnly:
   - files
   multipart:
@@ -1509,6 +1513,7 @@ kinds:
   - chunking_strategy
   - description
   - file_ids
+  protect: Deleting the store also deletes its index, and a new one has another ID.
   createOnly:
   - chunking_strategy
   - description

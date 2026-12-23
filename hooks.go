@@ -10,6 +10,7 @@ import (
 	"mime"
 	"mime/multipart"
 	"net/http"
+	"slices"
 	"strings"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
@@ -19,7 +20,7 @@ import (
 
 // Hooks are for what a descriptor can't say about a kind.
 var Hooks = map[string][]reconciler.Hook{
-	"AgentAutomation": {withheld(
+	"AgentAutomation": {toolSearch, withheld(
 		"target.agent.tools[].transport.authorization",
 		"target.agent.tools[].transport.env",
 		"target.agent.tools[].transport.headers",
@@ -30,6 +31,7 @@ var Hooks = map[string][]reconciler.Hook{
 	"AgentEnvironmentTemplate": {withheld("files[].data", "plugins[].source", "skills[].source")},
 	"Skill":                    {skillFiles},
 	"SkillVersion":             {skillFiles},
+	"VaultCredential":          {publicClient},
 }
 
 // withheld: fields inside lists that OpenAI takes and leaves out of its
@@ -73,6 +75,55 @@ func fillWithheld(want, got any, path []string) {
 	}
 }
 
+// toolSearch: an automation's agent takes a tool_search tool, and is answered
+// without it. It is put back where the spec has it: else the tools after it
+// would be compared with each other's.
+func toolSearch(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
+	want, _ := tools(body)
+	exchange{answer: func(object map[string]any) error {
+		got, agent := tools(object)
+		if agent == nil || slices.ContainsFunc(got, isToolSearch) {
+			return nil
+		}
+		for i, tool := range want {
+			if isToolSearch(tool) && i <= len(got) {
+				got = slices.Insert(got, i, tool)
+			}
+		}
+		agent["tools"] = got
+		return nil
+	}}.with(api)
+	return nil
+}
+
+// tools are those of an automation's own agent, and that agent.
+func tools(automation map[string]any) ([]any, map[string]any) {
+	target, _ := automation["target"].(map[string]any)
+	agent, _ := target["agent"].(map[string]any)
+	list, _ := agent["tools"].([]any)
+	return list, agent
+}
+
+func isToolSearch(tool any) bool {
+	t, _ := tool.(map[string]any)
+	return t["type"] == "tool_search"
+}
+
+// publicClient: a credential of an OAuth client without a secret is made with
+// token_endpoint_auth none, which an update, having no secret to replace, does
+// not take.
+func publicClient(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, _ map[string]any) error {
+	exchange{update: func(body, _ map[string]any) error {
+		auth, _ := body["auth"].(map[string]any)
+		refresh, _ := auth["refresh"].(map[string]any)
+		if client, _ := refresh["token_endpoint_auth"].(map[string]any); client["type"] == "none" {
+			delete(refresh, "token_endpoint_auth")
+		}
+		return nil
+	}}.with(api)
+	return nil
+}
+
 // skillFiles: a skill's files are sent as files[], and only one zip archive
 // of them all as files. Its default version is for an update to set.
 func skillFiles(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[string]string, body map[string]any) error {
@@ -91,6 +142,8 @@ func skillFiles(_ context.Context, api *rest.Client, _ *descriptor.Kind, _ map[s
 	api.HTTP = &client
 	return nil
 }
+
+var quoted = strings.NewReplacer("\\", "\\\\", `"`, "\\\"", "\r", "%0D", "\n", "%0A")
 
 // formParts gives the parts of a multipart request other names; "" leaves
 // the part out.
@@ -124,8 +177,9 @@ func (t formParts) RoundTrip(req *http.Request) (*http.Response, error) {
 			if err != nil {
 				return nil, err
 			}
-			disposition["name"] = name
-			part.Header.Set("Content-Disposition", mime.FormatMediaType("form-data", disposition))
+			// By hand: mime.FormatMediaType writes a name that is not ASCII
+			// as filename*, which a form may not have (RFC 7578, 4.2).
+			part.Header.Set("Content-Disposition", `form-data; name="`+name+`"; filename="`+quoted.Replace(disposition["filename"])+`"`)
 		}
 		to, err := w.CreatePart(part.Header)
 		if err != nil {

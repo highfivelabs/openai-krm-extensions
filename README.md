@@ -128,9 +128,10 @@ answers it, so a value changed elsewhere is not seen; a changed spec is sent.
 The same goes for an environment template's `env` and `setup_commands` and a
 key's `scopes`.
 
-**Deleting.** A `Vault` takes its credentials with it, a `ProjectApiKey`
-stops whatever uses the key, and an `ExternalStorage` disconnects your bucket.
-Each is deleted at OpenAI only if the object carries
+**Deleting.** A `Vault` takes its credentials with it, a `Skill` its versions
+and a `VectorStore` its index. An `AdminApiKey` or a `ProjectApiKey` stops
+whatever uses the key, and an `ExternalStorage` disconnects your bucket. Each
+is deleted at OpenAI only if the object carries
 `krm.hfl.dev/deletion-policy: delete`.
 
 **What ends on its own.** A `File` with `expires_after` is uploaded again, and

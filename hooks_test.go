@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strings"
 	"testing"
 
 	"github.com/highfivelabs/krm-rest-runtime/descriptor"
@@ -37,6 +38,12 @@ func TestWithheldFieldsAreNotDrift(t *testing.T) {
 		{"another server", "AgentAutomation",
 			`{"target":{"agent":{"tools":[{"type":"mcp","transport":{"server_url":"https://a","headers":{"X":"y"}}}]}}}`,
 			`{"target":{"agent":{"tools":[{"type":"mcp","transport":{"server_url":"https://b"}}]}}}`, "target.agent.tools[0].transport.server_url"},
+		{"tool search", "AgentAutomation",
+			`{"target":{"agent":{"tools":[{"type":"tool_search"},{"type":"mcp","transport":{"server_url":"https://a","headers":{"X":"y"}}}]}}}`,
+			`{"target":{"agent":{"tools":[{"type":"mcp","transport":{"server_url":"https://a"}}]}}}`, ""},
+		{"tool removed elsewhere", "AgentAutomation",
+			`{"target":{"agent":{"tools":[{"type":"tool_search"},{"type":"mcp","transport":{"server_url":"https://a"}}]}}}`,
+			`{"target":{"agent":{"tools":[]}}}`, "target.agent.tools"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { _, _ = io.WriteString(w, c.answer) }))
@@ -65,6 +72,8 @@ func TestSkillFiles(t *testing.T) {
 			map[string][]string{"files[]": {"s/SKILL.md=a", "s/run.py=b"}}},
 		{"archive", `{"default_version":"2","files":[{"name":"s.zip","contentBase64":"UEs=","contentType":"application/zip"}]}`,
 			map[string][]string{"files": {"s.zip=PK"}}},
+		{"names", `{"files":[{"name":"s/références \"1\".md","content":"a"}]}`,
+			map[string][]string{"files[]": {`s/références "1".md=a`}}},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			got := map[string][]string{}
@@ -79,6 +88,9 @@ func TestSkillFiles(t *testing.T) {
 					if err != nil {
 						break
 					}
+					if raw := part.Header.Get("Content-Disposition"); strings.Contains(raw, "filename*") {
+						t.Errorf("%s: a form's file name is sent as it is", raw)
+					}
 					data, _ := io.ReadAll(part)
 					got[part.FormName()] = append(got[part.FormName()], fileName(part.Header.Get("Content-Disposition"))+"="+string(data))
 				}
@@ -92,6 +104,46 @@ func TestSkillFiles(t *testing.T) {
 			}
 			if !maps.EqualFunc(got, c.want, slices.Equal) {
 				t.Errorf("sent %v, want %v", got, c.want)
+			}
+		})
+	}
+}
+
+// An update of a credential whose OAuth client has no secret leaves that out,
+// and a create says so.
+func TestPublicClient(t *testing.T) {
+	const none = `{"auth":{"type":"mcp_oauth","access_token":"t","refresh":{"token_endpoint_auth":{"type":"none"}}}}`
+	for _, c := range []struct {
+		name, spec string
+		update     bool
+		sent       bool
+	}{
+		{"create", none, false, true},
+		{"update", none, true, false},
+		{"update with a secret", `{"auth":{"refresh":{"token_endpoint_auth":{"type":"client_secret_post","client_secret":"s"}}}}`, true, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			var got map[string]any
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.Method == http.MethodPost {
+					_ = json.NewDecoder(r.Body).Decode(&got)
+				}
+				_, _ = io.WriteString(w, `{"id":"c1"}`)
+			}))
+			defer srv.Close()
+			spec, api := decode(t, c.spec), rest.New(Vendor, srv.URL, map[string]string{"apiKey": "k"})
+			runHooks(t, "VaultCredential", api, spec)
+			if c.update {
+				if _, err := api.Do(t.Context(), http.MethodGet, "/object", nil); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if _, err := api.Do(t.Context(), http.MethodPost, "/object", spec); err != nil {
+				t.Fatal(err)
+			}
+			_, sent := got["auth"].(map[string]any)["refresh"].(map[string]any)["token_endpoint_auth"]
+			if sent != c.sent {
+				t.Errorf("sent %v", got)
 			}
 		})
 	}

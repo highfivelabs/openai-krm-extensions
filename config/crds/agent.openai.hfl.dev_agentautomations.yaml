@@ -144,13 +144,6 @@ spec:
                             type: integer
                         required:
                         - enabled
-                      compaction:
-                        nullable: true
-                        type: object
-                        properties:
-                          async:
-                            nullable: true
-                            type: boolean
                       tools:
                         nullable: true
                         type: array

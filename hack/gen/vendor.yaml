@@ -67,8 +67,11 @@ overrides:
     /skills/{skill_id}: {files: [{name: SKILL.md, content: example}]}
     /skills/{skill_id}/versions/{version}: {files: [{name: SKILL.md, content: example}]}
     /vaults/{vault_id}/credentials/{credential_id}: {name: example, auth: {type: static_bearer, mcp_server_url: 'https://mcp.example.com', token: example-token}}
-  # Counted from the write, which would move the expiry each time.
+  # compaction holds one setting, which OpenAI ignores. A key's expiry is
+  # counted from the write, which would move it each time.
   dropFields:
+    /agents/automations/{automation_id}: [target.agent.compaction]
+    /agents/{agent_id}: [compaction]
     /organization/projects/{project_id}/api_keys/{api_key_id}: [expires_in_seconds]
   multipart:
   - /files/{file_id}
@@ -105,9 +108,12 @@ overrides:
     - rule: has(self.writeSecretRef) || !has(self.provider) || !has(self.provider.type) || self.provider.type != 'custom_endpoint'
       message: spec.writeSecretRef is required for a custom_endpoint, because OpenAI shows its signing secret only once
   protect:
+    /organization/admin_api_keys/{key_id}: Deleting the key stops everything that uses it, for good.
     /organization/external_storage/{external_storage_id}: Deleting it disconnects the bucket, and the last one returns the project to the organization's retention.
     /organization/projects/{project_id}/api_keys/{api_key_id}: Deleting the key stops everything that uses it, for good.
+    /skills/{skill_id}: Deleting the skill also deletes all its versions.
     /vaults/{vault_id}: Deleting the vault also deletes its credentials.
+    /vector_stores/{vector_store_id}: Deleting the store also deletes its index, and a new one has another ID.
   # The key itself is answered once, by its create.
   # A service account's API key is answered once, by its create (the
   # response's api_key); no read returns it.

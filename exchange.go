@@ -19,6 +19,8 @@ import (
 // of an update, and what the API answers. Either may be nil. seen is the
 // last object the API answered in this sync, as it answered it.
 type exchange struct {
+	// update is for a POST made after the object was read: OpenAI updates
+	// with POST too, and a create follows no read that found one.
 	update func(body, seen map[string]any) error
 	answer func(object map[string]any) error
 }
@@ -52,7 +54,7 @@ func (t *exchangeTransport) RoundTrip(req *http.Request) (*http.Response, error)
 	if req.Context().Value(asIsKey{}) != nil {
 		return t.next.RoundTrip(req)
 	}
-	if t.update != nil && req.Method == http.MethodPatch && req.Body != nil {
+	if t.update != nil && req.Method == http.MethodPost && t.seen != nil && req.Body != nil {
 		var err error
 		if req, err = t.rewrite(req); err != nil {
 			return nil, err
