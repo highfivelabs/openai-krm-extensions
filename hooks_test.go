@@ -109,6 +109,42 @@ func TestSkillFiles(t *testing.T) {
 	}
 }
 
+// A body that ends before its closing boundary is an error, not a shorter
+// upload: nothing is sent.
+func TestTruncatedFormIsNotSent(t *testing.T) {
+	sent := false
+	form := formParts{names: map[string]string{"files": "files[]"}, next: roundTrip(func(*http.Request) (*http.Response, error) {
+		sent = true
+		return &http.Response{StatusCode: http.StatusOK, Body: http.NoBody}, nil
+	})}
+	part := "--b\r\nContent-Disposition: form-data; name=\"files\"; filename=\"a.md\"\r\n\r\nx\r\n"
+	for name, c := range map[string]struct {
+		body string
+		sent bool
+	}{
+		"whole":             {part + "--b--\r\n", true},
+		"empty":             {"", false},
+		"cut inside a part": {strings.TrimSuffix(part, "\r\n"), false},
+	} {
+		t.Run(name, func(t *testing.T) {
+			sent = false
+			req := httptest.NewRequest(http.MethodPost, "https://example.test/skills", strings.NewReader(c.body))
+			req.Header.Set("Content-Type", "multipart/form-data; boundary=b")
+			resp, err := form.RoundTrip(req)
+			if err == nil {
+				_ = resp.Body.Close()
+			}
+			if sent != c.sent || (err == nil) != c.sent {
+				t.Fatalf("sent %v, error %v; want sent %v", sent, err, c.sent)
+			}
+		})
+	}
+}
+
+type roundTrip func(*http.Request) (*http.Response, error)
+
+func (f roundTrip) RoundTrip(req *http.Request) (*http.Response, error) { return f(req) }
+
 // An update of a credential whose OAuth client has no secret leaves that out,
 // and a create says so.
 func TestPublicClient(t *testing.T) {

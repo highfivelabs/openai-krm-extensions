@@ -6,7 +6,6 @@ package extensions
 import (
 	"bytes"
 	"context"
-	"errors"
 	"io"
 	"mime"
 	"mime/multipart"
@@ -164,7 +163,9 @@ func (t formParts) RoundTrip(req *http.Request) (*http.Response, error) {
 	defer func() { _ = req.Body.Close() }()
 	for {
 		part, err := r.NextRawPart()
-		if errors.Is(err, io.EOF) {
+		// Not errors.Is: a body cut short answers an error that wraps io.EOF,
+		// and would be sent on as if it were whole.
+		if err == io.EOF { //nolint:errorlint // a wrapped io.EOF is a truncated body
 			break
 		}
 		if err != nil {
