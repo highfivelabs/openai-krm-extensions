@@ -53,7 +53,7 @@ step() {
 
 generated() {
   hack/gen/generate.sh
-  git diff --exit-code -- types.yaml config/crds config/rbac zz_generated.report.md examples
+  git diff --exit-code -- types.yaml config/crds config/rbac zz_generated.report.md examples docs/coverage/README.md docs/coverage/{resources,services}.csv
   test -z "$(git status --porcelain -- examples)"   # no new example files left out
 }
 
