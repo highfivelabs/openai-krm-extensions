@@ -1463,6 +1463,7 @@ kinds:
     from: id
   writeOnly:
   - auth.access_token
+  - auth.expires_at
   - auth.refresh.refresh_token
   - auth.refresh.token_endpoint_auth.client_secret
   - auth.secret_value

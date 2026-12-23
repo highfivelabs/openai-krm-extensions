@@ -125,6 +125,8 @@ to read their Secrets, only to people who may have one.
 **Secrets you give.** Set a `VaultCredential`'s value with `secretRefs`, for
 example `secretRefs: {auth.token: {name: mcp, key: token}}`. OpenAI never
 answers it, so a value changed elsewhere is not seen; a changed spec is sent.
+OpenAI refreshes an OAuth token itself: put the current tokens in the Secret
+before you change such a credential, or the old ones are sent again.
 The same goes for an environment template's `env` and `setup_commands` and a
 key's `scopes`.
 

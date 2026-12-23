@@ -85,7 +85,8 @@ overrides:
     /agents/automations/{automation_id}: [target.environment.env, target.environment.setup_commands, target.environment.network.blocked_domains]
     /agents/environments/templates/{environment_template_id}: [network.blocked_domains]
     /organization/external_storage/{external_storage_id}: [provider.geography]
-    /vaults/{vault_id}/credentials/{credential_id}: [auth.access_token, auth.refresh.refresh_token, auth.refresh.token_endpoint_auth.client_secret, auth.secret_value, auth.token]
+    # OpenAI refreshes an OAuth token itself, which moves expires_at.
+    /vaults/{vault_id}/credentials/{credential_id}: [auth.access_token, auth.expires_at, auth.refresh.refresh_token, auth.refresh.token_endpoint_auth.client_secret, auth.secret_value, auth.token]
     # auto is read back as the static strategy it chose.
     /vector_stores/{vector_store_id}/files/{file_id}: [chunking_strategy]
   createOnly:
@@ -157,7 +158,7 @@ describe:
     spec.files: 'One entry for each file, name its path, such as my-skill/SKILL.md, or a single zip archive with contentType application/zip.'
     spec.default: Makes this version the default as it is made. Leave it unset where the Skill sets default_version.
   VaultCredential:
-    spec.auth: The type and where the credential goes are fixed; its secret values can change. Set those with secretRefs, such as auth.token. They are never read back.
+    spec.auth: The type and where the credential goes are fixed; its secret values can change. Set those with secretRefs, such as auth.token. They are never read back. OpenAI refreshes an OAuth token itself, and a changed spec sends the tokens in it again, so put current ones in the Secret before you change anything here.
   VectorStore:
     spec.file_ids: Files to start with. Fixed; a VectorStoreFile adds one later.
   OrganizationHealthAlertRule:

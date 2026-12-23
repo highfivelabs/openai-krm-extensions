@@ -166,6 +166,26 @@ func TestEitherKeySignsIn(t *testing.T) {
 	}
 }
 
+// OpenAI refreshes an OAuth token itself: the new expiry is no reason to send
+// the old token again.
+func TestRefreshedTokenIsNotDrift(t *testing.T) {
+	f, err := descriptor.Parse(Types)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i := range f.Kinds {
+		if k := &f.Kinds[i]; k.Kind == "VaultCredential" {
+			spec := decode(t, `{"auth":{"type":"mcp_oauth","access_token":"t","expires_at":"2026-01-01T00:00:00Z"}}`)
+			got := decode(t, `{"auth":{"type":"mcp_oauth","expires_at":"2026-01-01T01:00:00Z"}}`)
+			if drift := reconciler.Drift(spec, got, k.IsWriteOnly); drift != "" {
+				t.Errorf("drift %q", drift)
+			}
+			return
+		}
+	}
+	t.Fatal("no kind VaultCredential")
+}
+
 func runHooks(t *testing.T, kind string, api *rest.Client, spec map[string]any) {
 	t.Helper()
 	f, err := descriptor.Parse(Types)
