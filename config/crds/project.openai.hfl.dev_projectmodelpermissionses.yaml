@@ -52,13 +52,11 @@ spec:
                 type: string
                 description: Fills {project_id} in /organization/projects/{project_id}/model_permissions.
               mode:
-                description: The model permissions mode to apply.
                 type: string
                 enum:
                 - allow_list
                 - deny_list
               model_ids:
-                description: The model IDs included in this permissions policy.
                 type: array
                 items:
                   type: string

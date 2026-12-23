@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {project_id} in /organization/projects/{project_id}/data_retention.
               retention_type:
-                description: The desired project data retention type.
                 type: string
                 enum:
                 - organization_default
