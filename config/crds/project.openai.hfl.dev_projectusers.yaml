@@ -53,12 +53,9 @@ spec:
                 description: Fills {project_id} in /organization/projects/{project_id}/users/{user_id}.
               user_id:
                 x-kubernetes-preserve-unknown-fields: true
-                description: The ID of the user.
               email:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Email of the user to add.
               role:
-                description: "`owner` or `member`"
                 type: string
               connectionRef:
                 type: object

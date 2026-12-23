@@ -49,13 +49,10 @@ spec:
             type: object
             properties:
               name:
-                description: A human-readable name for the webhook endpoint.
                 type: string
               url:
-                description: The HTTPS URL that receives webhook deliveries.
                 type: string
               event_types:
-                description: The event types that trigger deliveries to this endpoint.
                 type: array
                 items:
                   type: string

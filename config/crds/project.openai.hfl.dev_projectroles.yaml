@@ -52,16 +52,13 @@ spec:
                 type: string
                 description: Fills {project_id} in /projects/{project_id}/roles/{role_id}.
               role_name:
-                description: Unique name for the role.
                 type: string
               permissions:
-                description: Permissions to grant to the role.
                 type: array
                 items:
                   type: string
               description:
                 x-kubernetes-preserve-unknown-fields: true
-                description: Optional description of the role.
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

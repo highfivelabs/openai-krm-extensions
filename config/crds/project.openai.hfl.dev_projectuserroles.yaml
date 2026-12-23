@@ -55,7 +55,6 @@ spec:
                 type: string
                 description: Fills {user_id} in /projects/{project_id}/users/{user_id}/roles/{role_id}.
               role_id:
-                description: Identifier of the role to assign.
                 type: string
               connectionRef:
                 type: object

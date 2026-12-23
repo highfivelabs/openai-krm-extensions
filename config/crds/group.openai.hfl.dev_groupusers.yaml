@@ -52,7 +52,6 @@ spec:
                 type: string
                 description: Fills {group_id} in /organization/groups/{group_id}/users/{user_id}.
               user_id:
-                description: Identifier of the user to add to the group.
                 type: string
               connectionRef:
                 type: object

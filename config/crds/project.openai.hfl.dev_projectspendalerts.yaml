@@ -52,33 +52,27 @@ spec:
                 type: string
                 description: Fills {project_id} in /organization/projects/{project_id}/spend_alerts/{alert_id}.
               threshold_amount:
-                description: The alert threshold amount, in cents.
                 type: integer
+                description: In cents, not whole currency units.
               currency:
-                description: The currency for the threshold amount.
                 type: string
                 enum:
                 - USD
               interval:
-                description: The time interval for evaluating spend against the threshold.
                 type: string
                 enum:
                 - month
               notification_channel:
-                description: Email notification settings for a spend alert.
                 type: object
                 properties:
                   type:
-                    description: The notification channel type. Currently only `email` is supported.
                     type: string
                   recipients:
-                    description: Email addresses that receive the spend alert notification.
                     type: array
                     items:
                       type: string
                   subject_prefix:
                     x-kubernetes-preserve-unknown-fields: true
-                    description: Optional subject prefix for alert emails.
                 required:
                 - recipients
                 - type
