@@ -51,6 +51,14 @@ spec:
               projectID:
                 type: string
                 description: Fills {project_id} in /organization/projects/{project_id}/service_tier_settings.
+              default:
+                type: string
+                enum:
+                - standard
+                - fast
+                - scale
+              enabled_tiers:
+                x-kubernetes-preserve-unknown-fields: true
               connectionRef:
                 type: object
                 description: The Connection to use; default "default" in the same namespace.

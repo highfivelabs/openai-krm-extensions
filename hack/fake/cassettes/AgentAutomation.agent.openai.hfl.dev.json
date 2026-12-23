@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/agents/automations",
+      "body": "{\"expression\":\"0 2 * * *\",\"name\":\"nightly\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"0 2 * * *\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/automations/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"0 2 * * *\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/automations/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"0 2 * * *\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/automations/270000019",
+      "body": "{\"expression\":\"changed-expression\",\"name\":\"nightly\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"changed-expression\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/automations/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"changed-expression\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/automations/270000019",
+      "body": "{\"expression\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"hfl-live-drift\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/automations/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"hfl-live-drift\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/automations/270000019",
+      "body": "{\"expression\":\"changed-expression\",\"name\":\"nightly\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"changed-expression\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/automations/270000019",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"created_by\":{\"type\":\"developer\"},\"expression\":\"changed-expression\",\"id\":270000019,\"name\":\"nightly\",\"object\":\"agent.automation\",\"pause_reason\":\"target_session_failed\",\"status\":\"active\",\"target\":{\"agent_id\":\"example-agent-id\",\"type\":\"new_session\"},\"timezone\":\"UTC\",\"type\":\"periodic\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/agents/automations/270000019",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/agents/automations/270000019",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

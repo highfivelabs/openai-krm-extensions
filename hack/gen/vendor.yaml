@@ -36,10 +36,85 @@ overrides:
     # A member's role: the user joined by invite; Terraform adopts and
     # updates them, and removing the resource removes them.
     openai_organization_user: /organization/users/{user_id}
+  # API resources Terraform has no type for.
+  apiKinds:
+    /agents/automations/{automation_id}: AgentAutomation
+    /agents/environments/templates/{environment_template_id}: AgentEnvironmentTemplate
+    /agents/{agent_id}: Agent
+    /files/{file_id}: File
+    /organization: Organization
+    /organization/admin_api_keys/{key_id}: AdminApiKey
+    /organization/api_key_settings: OrganizationApiKeySettings
+    /organization/external_storage/{external_storage_id}: ExternalStorage
+    /organization/projects/{project_id}/api_keys/{api_key_id}: ProjectApiKey
+    /organization/service_tier_settings: OrganizationServiceTierSettings
+    /skills/{skill_id}: Skill
+    /skills/{skill_id}/versions/{version}: SkillVersion
+    /vaults/{vault_id}: Vault
+    /vaults/{vault_id}/credentials/{credential_id}: VaultCredential
+    /vector_stores/{vector_store_id}: VectorStore
+    /vector_stores/{vector_store_id}/files/{file_id}: VectorStoreFile
+  apiSamples:
+    /agents/automations/{automation_id}: {type: periodic, name: nightly, expression: 0 2 * * *, timezone: UTC, target: {type: new_session, agent_id: example-agent-id}}
+    /agents/environments/templates/{environment_template_id}: {name: python, packages: {python: [numpy]}}
+    /agents/{agent_id}: {name: triage, instructions: Sort new issues.}
+    /files/{file_id}: {file: {name: notes.txt, content: example}, purpose: user_data}
+    /organization/admin_api_keys/{key_id}: {name: automation, writeSecretRef: {name: openai-admin-key}}
+    /organization/api_key_settings: {creation: {user_owned_project_keys: {allowed: false}}}
+    /organization/external_storage/{external_storage_id}: {provider: {type: aws, bucket: example-bucket, role_arn: 'arn:aws:iam::123456789012:role/example'}}
+    /organization/projects/{project_id}/api_keys/{api_key_id}: {spend_limit: {threshold_amount: 10000, currency: USD, interval: month}}
+    /organization/service_tier_settings: {enabled_tiers: [flex]}
+    /skills/{skill_id}: {files: [{name: SKILL.md, content: example}]}
+    /skills/{skill_id}/versions/{version}: {files: [{name: SKILL.md, content: example}]}
+    /vaults/{vault_id}/credentials/{credential_id}: {name: example, auth: {type: static_bearer, mcp_server_url: 'https://mcp.example.com', token: example-token}}
+  # Counted from the write, which would move the expiry each time.
+  dropFields:
+    /organization/projects/{project_id}/api_keys/{api_key_id}: [expires_in_seconds]
+  multipart:
+  - /files/{file_id}
+  - {path: '/skills/{skill_id}', calls: [create]}
+  - {path: '/skills/{skill_id}/versions/{version}', calls: [create]}
+  # Only an update takes it: hooks.go leaves it out of the create.
+  extraFields:
+    /skills/{skill_id}: {default_version: {type: string}}
+  # Taken, and never answered. What sits inside a list is hooks.go's.
+  writeOnly:
+    /agents/automations/{automation_id}: [target.environment.env, target.environment.setup_commands, target.environment.network.blocked_domains]
+    /agents/environments/templates/{environment_template_id}: [network.blocked_domains]
+    /organization/external_storage/{external_storage_id}: [provider.geography]
+    /vaults/{vault_id}/credentials/{credential_id}: [auth.access_token, auth.refresh.refresh_token, auth.refresh.token_endpoint_auth.client_secret, auth.secret_value, auth.token]
+    # auto is read back as the static strategy it chose.
+    /vector_stores/{vector_store_id}/files/{file_id}: [chunking_strategy]
+  createOnly:
+    /agents/automations/{automation_id}: [type]
+    /skills/{skill_id}: [files]
+    /vaults/{vault_id}/credentials/{credential_id}: [name, auth.mcp_server_url, auth.networking, auth.secret_name, auth.refresh.client_id, auth.refresh.resource, auth.refresh.token_endpoint]
+    /vector_stores/{vector_store_id}: [chunking_strategy, description, file_ids]
+    /vector_stores/{vector_store_id}/files/{file_id}: [chunking_strategy, file_id]
+  settle:
+    # pending until OpenAI has reached the bucket.
+    /organization/external_storage/{external_storage_id}: {field: status, ready: [validated, degraded], failed: [unhealthy]}
+    /vector_stores/{vector_store_id}: {field: status, ready: [completed], failed: [expired]}
+    /vector_stores/{vector_store_id}/files/{file_id}: {field: status, ready: [completed], failed: [failed, cancelled]}
+  # What OpenAI answers once has to have somewhere to go.
+  validations:
+    /organization/admin_api_keys/{key_id}:
+    - rule: has(self.writeSecretRef)
+      message: spec.writeSecretRef is required, because OpenAI shows the key only once
+    /organization/external_storage/{external_storage_id}:
+    - rule: has(self.writeSecretRef) || !has(self.provider) || !has(self.provider.type) || self.provider.type != 'custom_endpoint'
+      message: spec.writeSecretRef is required for a custom_endpoint, because OpenAI shows its signing secret only once
+  protect:
+    /organization/external_storage/{external_storage_id}: Deleting it disconnects the bucket, and the last one returns the project to the organization's retention.
+    /organization/projects/{project_id}/api_keys/{api_key_id}: Deleting the key stops everything that uses it, for good.
+    /vaults/{vault_id}: Deleting the vault also deletes its credentials.
+  # The key itself is answered once, by its create.
   # A service account's API key is answered once, by its create (the
   # response's api_key); no read returns it.
   secretOutputs:
     /organization/projects/{project_id}/service_accounts/{service_account_id}: [api_key.value]
+    /organization/admin_api_keys/{key_id}: [value]
+    /organization/external_storage/{external_storage_id}: [provider.signing_secret]
   # Every project has its rate limits, one per model: Terraform takes one
   # over and updates it (POST to its own path), finds it in the project's
   # list, and on destroy only drops it from state: a settings kind.
@@ -52,6 +127,33 @@ overrides:
 # CRD descriptions in our own words, for behaviour a schema can't say
 # (krm-rest-runtime's describe:). Never a vendor's text (HFL-1167).
 describe:
+  AdminApiKey:
+    spec.expires_in_seconds: Counted from when the key is made. Once OpenAI removes an expired key, the object makes a new one and writes it to writeSecretRef.
+  AgentAutomation:
+    spec.type: Fixed. A once automation takes run_at; a periodic one takes expression and timezone.
+    spec.target.agent_id: Set this or agent, never both.
+    spec.target.environment.env: Never read back, so a value changed elsewhere is not seen. Set a secret one with secretRefs.
+  AgentEnvironmentTemplate:
+    spec.env: Never read back, so a value changed elsewhere is not seen. Set a secret one with secretRefs, as env.NAME.
+    spec.setup_commands: Never read back, so a command changed elsewhere is not seen.
+  ExternalStorage:
+    spec.provider: Fixed. A custom_endpoint answers its signing secret once; name a Secret for it in writeSecretRef.
+  File:
+    spec.file: Fixed, and held in this object, so at most about 1 MiB. Set content for text or contentBase64 for anything else, not both.
+    spec.expires_after: The file is uploaded again once it has expired, for as long as the object is there.
+  ProjectApiKey:
+    spec.apiKeyID: A key that is there already. This kind sets its limit and scopes; ProjectServiceAccount makes keys.
+    spec.scopes: The whole list; [] lifts every restriction. Never read back, so scopes changed elsewhere are not seen.
+  Skill:
+    spec.files: 'The first version: one entry for each file, name its path, such as my-skill/SKILL.md, or a single zip archive with contentType application/zip. Fixed; a SkillVersion adds a later one.'
+    spec.default_version: Set just after the skill is made. Unset, OpenAI's choice stays.
+  SkillVersion:
+    spec.files: 'One entry for each file, name its path, such as my-skill/SKILL.md, or a single zip archive with contentType application/zip.'
+    spec.default: Makes this version the default as it is made. Leave it unset where the Skill sets default_version.
+  VaultCredential:
+    spec.auth: The type and where the credential goes are fixed; its secret values can change. Set those with secretRefs, such as auth.token. They are never read back.
+  VectorStore:
+    spec.file_ids: Files to start with. Fixed; a VectorStoreFile adds one later.
   OrganizationHealthAlertRule:
     spec.condition.window_seconds: 'The evaluation window: 300, 900 or 1800.'
   ProjectHealthAlertRule:

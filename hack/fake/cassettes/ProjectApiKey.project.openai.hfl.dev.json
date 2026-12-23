@@ -1,0 +1,40 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/api_keys/example-api-key-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/organization/projects/example-project-id/api_keys/example-api-key-id",
+      "body": "{\"spend_limit\":{\"currency\":\"USD\",\"interval\":\"month\",\"threshold_amount\":10000}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"deleted_at\":1,\"expires_at\":1,\"last_used_at\":1,\"name\":\"example-name\",\"object\":\"organization.project.api_key\",\"owner\":{},\"owner_project_access\":\"active\",\"redacted_value\":\"example-redacted-value\",\"spend_limit\":{\"currency\":\"USD\",\"interval\":\"month\",\"threshold_amount\":10000},\"status\":\"active\"}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/api_keys/example-api-key-id",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"deleted_at\":1,\"expires_at\":1,\"last_used_at\":1,\"name\":\"example-name\",\"object\":\"organization.project.api_key\",\"owner\":{},\"owner_project_access\":\"active\",\"redacted_value\":\"example-redacted-value\",\"spend_limit\":{\"currency\":\"USD\",\"interval\":\"month\",\"threshold_amount\":10000},\"status\":\"active\"}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/organization/projects/example-project-id/api_keys/example-api-key-id",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/organization/projects/example-project-id/api_keys/example-api-key-id",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

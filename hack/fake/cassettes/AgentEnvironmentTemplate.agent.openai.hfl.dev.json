@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/agents/environments/templates",
+      "body": "{\"name\":\"python\",\"packages\":{\"python\":[\"numpy\"]}}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"python\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/environments/templates/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"python\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/environments/templates/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"python\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/environments/templates/270000020",
+      "body": "{\"name\":\"changed-name\",\"packages\":{\"python\":[\"numpy\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"changed-name\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/environments/templates/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"changed-name\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/environments/templates/270000020",
+      "body": "{\"name\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"hfl-live-drift\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/environments/templates/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"hfl-live-drift\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/environments/templates/270000020",
+      "body": "{\"name\":\"changed-name\",\"packages\":{\"python\":[\"numpy\"]}}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"changed-name\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/environments/templates/270000020",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000020,\"name\":\"changed-name\",\"object\":\"agent.environment.template\",\"packages\":{\"python\":[\"numpy\"]},\"updated_at\":1}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/agents/environments/templates/270000020",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/agents/environments/templates/270000020",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

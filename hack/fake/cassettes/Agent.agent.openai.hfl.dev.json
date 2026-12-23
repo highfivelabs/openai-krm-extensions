@@ -1,0 +1,85 @@
+{
+  "recorded": "2000-01-01T00:00:00Z",
+  "target": "krm-rest-runtime fake API (built from types.yaml; not the vendor's API)",
+  "interactions": [
+    {
+      "method": "POST",
+      "path": "/agents",
+      "body": "{\"instructions\":\"Sort new issues.\",\"model\":\"example-model\",\"name\":\"triage\"}",
+      "status": 201,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"Sort new issues.\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"Sort new issues.\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"Sort new issues.\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/270000018",
+      "body": "{\"instructions\":\"changed-instructions\",\"model\":\"example-model\",\"name\":\"triage\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"changed-instructions\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"changed-instructions\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/270000018",
+      "body": "{\"instructions\":\"hfl-live-drift\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"hfl-live-drift\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"hfl-live-drift\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "POST",
+      "path": "/agents/270000018",
+      "body": "{\"instructions\":\"changed-instructions\",\"model\":\"example-model\",\"name\":\"triage\"}",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"changed-instructions\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "GET",
+      "path": "/agents/270000018",
+      "status": 200,
+      "contentType": "application/json",
+      "response": "{\"created_at\":1,\"id\":270000018,\"instructions\":\"changed-instructions\",\"model\":\"example-model\",\"name\":\"triage\",\"object\":\"agent\",\"updated_at\":1}\n"
+    },
+    {
+      "method": "DELETE",
+      "path": "/agents/270000018",
+      "status": 204
+    },
+    {
+      "method": "GET",
+      "path": "/agents/270000018",
+      "status": 404,
+      "contentType": "text/plain; charset=utf-8",
+      "response": "{\"message\":\"Not Found\"}\n"
+    }
+  ]
+}

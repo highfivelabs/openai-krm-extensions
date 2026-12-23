@@ -15,5 +15,5 @@ import (
 // A full request and response example of every kind; nothing about the real
 // API. How it works: krm-rest-runtime docs/live.md "Rehearsal".
 func TestEveryKindRehearsal(t *testing.T) {
-	kindtest.Rehearse(t, Types, Vendor, nil, liveYAML)
+	kindtest.Rehearse(t, Types, Vendor, Hooks, liveYAML)
 }

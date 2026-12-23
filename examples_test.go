@@ -13,5 +13,5 @@ import (
 // needs, joined by spec.fieldRefs) passes its CRDs, and the controllers
 // make it all, a parent first, and delete it on the fake API.
 func TestExampleFilesOnFake(t *testing.T) {
-	kindtest.ValidExampleFiles(t, Types, Vendor, nil, "examples", "config/crds")
+	kindtest.ValidExampleFiles(t, Types, Vendor, Hooks, "examples", "config/crds")
 }
